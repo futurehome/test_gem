@@ -62,3 +62,13 @@ validation (CPU line, independent of the GPU channel)
 
 revision
   2026-11-21  full-Vortex sgemm case for the GPU channel.
+
+script dump (GEM_DUMP_SCRIPT, flattened with num_blocks = 72)
+  vortex.blocks.bin    2,304,512 u32 little-endian words (9,218,048 B)
+                       sha256 8daa937a9450e310749a5b8d6f5eaeb63bab3805a89929edbf168b8d29766e0f
+  vortex.blocks.start  73 entries, 8 B each (usize/u64 LE on x86_64); last
+                       entry 2,302,464 = blocks_data length before the
+                       256*8-word tail padding
+  produced by  gem_study/target/release/flatten_test --top-module Vortex
+               --num-blocks 72  (same flatten path as cuda_test)
+  Script hash  1926172173195464967
