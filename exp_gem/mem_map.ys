@@ -1,0 +1,10 @@
+read_verilog -lib /home/eda/proj/test_gem/exp_l2/ramgem_bb.v
+read_verilog project_fixed.v
+hierarchy -check -top VX_gem_top
+proc; opt_expr; opt_dff; opt_clean
+memory -nomap
+memory_libmap -lib /home/eda/proj/test_gem/exp_l2/memlib_noasync.txt -logic-cost-rom 100 -logic-cost-ram 100
+memory_map
+opt_clean -purge
+write_verilog -noattr memory_mapped.v
+stat

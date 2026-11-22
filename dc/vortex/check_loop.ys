@@ -1,0 +1,5 @@
+read_verilog -lib /home/eda/proj/test_gem/exp_l2/ramgem_bb.v
+read_verilog vortex_gatelevel.gv
+hierarchy -check -top Vortex
+proc
+check

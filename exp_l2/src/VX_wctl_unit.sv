@@ -1,0 +1,196 @@
+module VX_wctl_unit import VX_gpu_pkg::*; #(
+    parameter string INSTANCE_ID = "",
+    parameter NUM_LANES = 1
+) (
+    input wire              clk,
+    input wire              reset,
+    VX_execute_if     execute_if,
+    VX_txbar_bus_if   txbar_bus_if,
+    VX_warp_ctl_if   warp_ctl_if,
+    VX_result_if     result_if
+);
+    localparam LANE_BITS  = $clog2(NUM_LANES);
+    localparam PID_BITS   = $clog2(4 / NUM_LANES);
+    localparam WCTL_WIDTH = $bits(tmc_t) + $bits(wspawn_t) + $bits(split_t) + $bits(join_t) + $bits(barrier_t);
+    tmc_t       tmc;
+    wspawn_t    wspawn;
+    split_t     split;
+    join_t      sjoin;
+    barrier_t   bar;
+    wire is_wspawn = (execute_if.data.op_type == INST_SFU_WSPAWN);
+    wire is_tmc    = (execute_if.data.op_type == INST_SFU_TMC);
+    wire is_pred   = (execute_if.data.op_type == INST_SFU_PRED);
+    wire is_split  = (execute_if.data.op_type == INST_SFU_SPLIT);
+    wire is_join   = (execute_if.data.op_type == INST_SFU_JOIN);
+    wire is_bar    = (execute_if.data.op_type == INST_SFU_BAR);
+    wire is_wsync  = (execute_if.data.op_type == INST_SFU_WSYNC);
+    wire wctl_valid;
+    wire wspawn_valid, tmc_valid, split_valid, sjoin_valid, bar_valid, wsync_valid;
+    wire [(((LANE_BITS) > 0) ? (LANE_BITS) : 1)-1:0] last_tid;
+	    if (LANE_BITS != 0) begin : g_last_tid
+	        VX_priority_encoder #(
+	            .N (NUM_LANES),
+	            .REVERSE (1)
+	        ) last_tid_select (
+	            .data_in (execute_if.data.header.tmask),
+	            .index_out (last_tid),
+	            . onehot_out (),
+            . valid_out ()
+        );
+    end else begin : g_no_tid
+        assign last_tid = 0;
+    end
+    wire [32-1:0] rs1_data = execute_if.data.rs1_data[last_tid];
+    wire [32-1:0] rs2_data = execute_if.data.rs2_data[last_tid];
+    wire not_pred = execute_if.data.op_args.wctl.is_cond_neg;
+    wire [NUM_LANES-1:0] taken;
+    for (genvar i = 0; i < NUM_LANES; ++i) begin : g_taken
+        assign taken[i] = (execute_if.data.rs1_data[i][0] ^ not_pred);
+    end
+    logic [4-1:0] then_tmask;
+    logic [4-1:0] else_tmask;
+    if (PID_BITS != 0) begin : g_pid
+        reg [4-1:0][2*4-1:0] tmask_table;
+        wire [2*4-1:0] tmask_r = tmask_table[execute_if.data.header.wid];
+        always @(*) begin
+            {else_tmask, then_tmask} = execute_if.data.header.sop ? '0 : tmask_r;
+            then_tmask[execute_if.data.header.pid * NUM_LANES +: NUM_LANES] = taken & execute_if.data.header.tmask;
+            else_tmask[execute_if.data.header.pid * NUM_LANES +: NUM_LANES] = ~taken & execute_if.data.header.tmask;
+        end
+        always @(posedge clk) begin
+            if (execute_if.valid) begin
+                tmask_table[execute_if.data.header.wid] <= {else_tmask, then_tmask};
+            end
+        end
+    end else begin : g_no_pid
+        assign then_tmask = taken & execute_if.data.header.tmask;
+        assign else_tmask = ~taken & execute_if.data.header.tmask;
+    end
+    wire has_then = (then_tmask != 0);
+    wire has_else = (else_tmask != 0);
+    wire [4-1:0] pred_mask = has_then ? then_tmask : rs2_data[4-1:0];
+    assign tmc_valid = wctl_valid && (is_tmc || is_pred);
+    assign tmc.tmask = is_pred ? pred_mask : rs1_data[4-1:0];
+    wire [$clog2(4+1)-1:0] then_tmask_cnt, else_tmask_cnt;
+    VX_popcount #( 
+        .N ($bits(then_tmask)), 
+        .MODEL (1) 
+    ) __pop_count_exttc ( 
+        .data_in  (then_tmask), 
+        .data_out (then_tmask_cnt) 
+    );
+    VX_popcount #( 
+        .N ($bits(else_tmask)), 
+        .MODEL (1) 
+    ) __pop_count_exetc ( 
+        .data_in  (else_tmask), 
+        .data_out (else_tmask_cnt) 
+    );
+    wire then_first = (then_tmask_cnt <= else_tmask_cnt);
+    wire [4-1:0] taken_tmask = then_first ? then_tmask : else_tmask;
+    wire [4-1:0] ntaken_tmask = then_first ? else_tmask : then_tmask;
+    assign split_valid      = wctl_valid && is_split;
+    assign split.is_dvg     = has_then && has_else;
+    assign split.then_tmask = taken_tmask;
+    assign split.else_tmask = ntaken_tmask;
+    assign split.next_pc    = execute_if.data.header.PC + from_fullPC(32'(4));
+    assign sjoin_valid      = wctl_valid && is_join;
+    assign sjoin.tmask      = then_tmask | else_tmask;
+    assign sjoin.stack_ptr  = rs1_data[DV_STACK_SIZEW-1:0];
+    wire [BAR_ADDR_W-1:0] wctl_bar_addr;
+    /*verilator lint_off GENUNNAMED*/  
+    if ((NW_BITS) != 0 && (NB_BITS) == 0) begin 
+        assign wctl_bar_addr = rs1_data[NW_BITS-1:0]; 
+    end else if ((NW_BITS) == 0 && (NB_BITS) != 0) begin 
+        assign wctl_bar_addr = rs1_data[BAR_ID_SHIFT +: NB_BITS]; 
+    end else if ((NW_BITS) != 0 && (NB_BITS) != 0) begin 
+        assign wctl_bar_addr = {rs1_data[NW_BITS-1:0], rs1_data[BAR_ID_SHIFT +: NB_BITS]}; 
+    end 
+    /*verilator lint_on GENUNNAMED*/ 
+    wire wctl_bar_enable = wctl_valid && is_bar;
+    wire is_tx_expect   = wctl_bar_enable
+                       && execute_if.data.op_args.wctl.is_bar_arrive
+                       && rs2_data[31];
+    assign bar_valid    = wctl_bar_enable || txbar_bus_if.valid;
+    assign bar.id       = rs1_data[BAR_ID_SHIFT +: NB_BITS];
+    assign bar.is_event = (txbar_bus_if.valid && ~wctl_bar_enable) || is_tx_expect;
+    assign bar.is_sync  = execute_if.data.op_args.wctl.is_sync_bar;
+    assign bar.is_global= wctl_bar_enable && rs1_data[31];
+    assign bar.is_arrive= (execute_if.data.op_args.wctl.is_bar_arrive && ~rs2_data[31]) || execute_if.data.op_args.wctl.is_sync_bar;
+    assign bar.phase    = is_tx_expect ? 1'b1 : (wctl_bar_enable ? rs2_data[0] : ~txbar_bus_if.data.is_done);
+    assign bar.size_m1  = rs2_data[BAR_SIZE_W-1:0] - BAR_SIZE_W'(1);
+    assign txbar_bus_if.ready = ~wctl_bar_enable;
+    wire [4-1:0] wspawn_wmask;
+    for (genvar i = 0; i < 4; ++i) begin : g_wspawn_wmask
+        assign wspawn_wmask[i] = (i < rs1_data[NW_BITS:0]) && (i != execute_if.data.header.wid);
+    end
+    assign wspawn_valid = wctl_valid && is_wspawn;
+    assign wspawn.wmask = wspawn_wmask;
+    assign wspawn.pc    = from_fullPC(rs2_data);
+    assign warp_ctl_if.dvstack_wid = execute_if.data.header.wid;
+    assign warp_ctl_if.bar_addr = wctl_bar_enable ? wctl_bar_addr : txbar_bus_if.data.addr;
+    wire wsync_drain = execute_if.valid && is_wsync
+                    && !warp_ctl_if.warp_pending_alm_empty[execute_if.data.header.wid];
+    wire bar_drain = execute_if.valid && is_bar && !warp_ctl_if.lsu_sched_drained;
+    wire execute_fire = execute_if.valid && execute_if.ready;
+    assign wctl_valid = execute_fire && execute_if.data.header.eop;
+    assign wsync_valid = wctl_valid && is_wsync;
+    VX_pipe_register #(
+        .DATAW (6 + NW_WIDTH + WCTL_WIDTH),
+        .RESETW (1)
+    ) wctl_reg (
+        .clk      (clk),
+        .reset    (reset),
+        .enable   (1'b1),
+        .data_in  ({
+            tmc_valid,
+            wspawn_valid,
+            split_valid,
+            sjoin_valid,
+            bar_valid,
+            wsync_valid,
+            execute_if.data.header.wid,
+            tmc,
+            wspawn,
+            split,
+            sjoin,
+            bar
+        }),
+        .data_out ({
+            warp_ctl_if.tmc_valid,
+            warp_ctl_if.wspawn_valid,
+            warp_ctl_if.split_valid,
+            warp_ctl_if.sjoin_valid,
+            warp_ctl_if.bar_valid,
+            warp_ctl_if.wsync_valid,
+            warp_ctl_if.wid,
+            warp_ctl_if.tmc,
+            warp_ctl_if.wspawn,
+            warp_ctl_if.split,
+            warp_ctl_if.sjoin,
+            warp_ctl_if.bar
+        })
+    );
+    wire [DV_STACK_SIZEW-1:0] dvstack_ptr_r;
+    wire bar_rsp_valid = is_bar && execute_if.data.op_args.wctl.is_bar_arrive;
+    wire bar_rsp_valid_r;
+    wire bar_phase_r;
+    wire rsp_buf_ready;
+    VX_elastic_buffer #(
+        .DATAW ($bits(sfu_header_t) + DV_STACK_SIZEW + 1 + 1),
+        .SIZE  (2)
+    ) rsp_buf (
+        .clk       (clk),
+        .reset     (reset),
+        .valid_in  (execute_if.valid && !wsync_drain && !bar_drain),
+        .ready_in  (rsp_buf_ready),
+        .data_in   ({execute_if.data.header, warp_ctl_if.dvstack_ptr, warp_ctl_if.bar_phase, bar_rsp_valid}),
+        .data_out  ({result_if.data.header,  dvstack_ptr_r,           bar_phase_r,           bar_rsp_valid_r}),
+        .valid_out (result_if.valid),
+        .ready_out (result_if.ready)
+    );
+    assign execute_if.ready = rsp_buf_ready && !wsync_drain && !bar_drain;
+    for (genvar i = 0; i < NUM_LANES; ++i) begin : g_result_if
+        assign result_if.data.data[i] = bar_rsp_valid_r ? 32'(bar_phase_r) : 32'(dvstack_ptr_r);
+    end
+endmodule

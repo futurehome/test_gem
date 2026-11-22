@@ -1,0 +1,20 @@
+11:38:39 [INFO] Simulator args:
+SimulatorArgs {
+    netlist_verilog: "vortex_gatelevel_clean.gv",
+    top_module: Some(
+        "Vortex",
+    ),
+    level_split: [],
+    parts_out: "vortex_dc.gemparts",
+    max_stage_degrad: 0,
+}
+11:38:43 [WARN] (NL_SV_NETIO_UNDRIV) There are 110943 nets without driving pins.
+11:38:43 [INFO] inferred clock port clk (posedge)
+
+thread 'main' (2088421) panicked at src/aig.rs:296:13:
+circuit has a loop around pin mem_req_valid[0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+real	0m4.771s
+user	0m6.710s
+sys	0m1.375s

@@ -1,0 +1,64 @@
+case: vortex_sgemm
+design: full Vortex SoC top (Vortex), 1 cluster x 1 core x 4 warps x 4 threads,
+        L2 cache enabled. DC gate-level netlist in the aigpdk cell library:
+        769,749 cells, 88,690 flip-flops, 264 $__RAMGEM_SYNC_ macros
+        (script size 2,302,208 u32, sram image 2,162,688 u32).
+gemparts: 63 effective partitions (cut_map_interactive, level_split empty).
+run: sgemm 40x40 floats, 89,616 device instructions, 213,716 cycles,
+     IPC 0.419 (rtlsim PERF line).
+
+files
+  vortex.gv        DC gate-level netlist (top module Vortex)
+  vortex.gemparts  partitions serialized for GEM
+  stim.vcd         GEM input: 11 top-level inputs
+  expected.vcd     GEM goldens: all 21 top-level ports (inputs + outputs)
+
+  extract_ref.py   reference-VCD -> stim/expected splitter
+
+stimulus / expected
+  Both files come from one Verilator rtlsim trace of the same kernel run
+  (79.5 MB, 460,916 timestamps, 1 ps), split by extract_ref.py. Names and
+  widths follow the netlist top-level ports (`mem_req_ready [0:0]`,
+  `mem_rsp_data [511:0]`, scalar `clk`/`reset`/`start`, ...).
+  GEM is non-interactive: mem_rsp_* in stim.vcd are the reference memory
+  responses recorded during that run, so the design must reproduce the same
+  request stream for the replay to be meaningful. The environment's memory
+  model is therefore frozen at record time, not re-simulated.
+
+budget on the GPU side
+  GEM reg/io state = 7,597 u32 per cycle = 30,388 B/cycle (independent of
+  num_blocks; verified with --num-blocks 5 and 46).
+    this case (213,716 cycles)   6.05 GiB
+    sgemm 48x48 (353,540)       10.0 GiB
+    sgemm 64x64 (793,733)       22.5 GiB  (does not fit a 12 GB card)
+  Use num_blocks = 46 (RTX 4070 SM count). Script and SRAM images add ~20 MB.
+
+regenerate the reference
+  rtlsim (gemvec checkout, L2 on, 4 warps x 4 threads), kernel from
+  build/tests/regression/sgemm:
+    VORTEX_DRIVER=rtlsim VCD_FILE=ref.vcd ./sgemm -n 40
+  then:
+    extract_ref.py vortex.gv ref.vcd stim.vcd expected.vcd
+
+sha256
+  c4ab2859a256089de9d4afaa0fba50a155fdf0364a225740deb58f8ec2c6a712  vortex.gv
+  c849f4f3b8081c4bb155dd709685d37c94d91215dcae7c3a111a74667f987158  vortex.gemparts
+  f3ced4cb46c49ea182df8c088e6ea42819d7c3fb00bb593dcf861ebe428f6cd5  stim.vcd
+  3492fcbbbd5928d7437fcad9271b479dd7b0f6472434af3584d8fc1ce7153fc2  expected.vcd
+
+validation (CPU line, independent of the GPU channel)
+  GEM`flatten_test --num-blocks 46` replayed an 8x8 sgemm pair built the same
+  way (42,622 timestamps, 6.4 min). Compared against expected.vcd:
+    * 21/21 external memory transactions match (addr/tag/rw, and data on
+      writes) at the same timestamp;
+    * mem_req_valid, mem_req_byteen, dcr_rsp_valid, dcr_rsp_data match over
+      the whole run;
+    * the only diffs are same-timestamp field lags (a request field still 0
+      on the timestamp where valid first rises) and pre-reset values at t=0,
+      both absorbed by a +/-1 timestamp tolerance.
+  This confirms the DC netlist is functionally equivalent to the RTL for the
+  replayed stimulus; the 87,685 "undriven nets" in the DC log are the
+  $__RAMGEM_SYNC_ macro pins, which GEM models as SRAM semantics.
+
+revision
+  2026-11-21  full-Vortex sgemm case for the GPU channel.

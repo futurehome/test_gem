@@ -1,0 +1,32 @@
+ 
+****************************************
+Report : area
+Design : VX_l2_top
+Version: X-2025.06-SP3
+Date   : Wed Nov 18 18:44:59 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'VX_l2_top' contains 5 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    aigpdk (File: /home/eda/proj/test_gem/dc/aigpdk.db)
+
+Number of ports:                        46486
+Number of nets:                        171242
+Number of cells:                       126402
+Number of combinational cells:         103033
+Number of sequential cells:             23167
+Number of macros/black boxes:              76
+Number of buf/inv:                       3741
+Number of references:                      11
+
+Combinational area:            3177344.000000
+Buf/Inv area:                        0.000000
+Noncombinational area:         2316700.000000
+Macro/Black Box area:           760000.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:               6254044.000000
+Total area:                 undefined
+1

@@ -1,0 +1,7 @@
+read_verilog project.v
+hierarchy -check -top VX_cache_top
+proc; opt_expr; opt_dff; opt_clean
+memory -nomap
+memory_libmap -lib memlib_noasync.txt -logic-cost-rom 100 -logic-cost-ram 100
+write_verilog -noattr memory_mapped.v
+stat

@@ -1,0 +1,213 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+50 (git sha1 583f380c6, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Executing script file `logic_syn.ys' --
+
+1. Executing Verilog-2005 frontend: memory_mapped.v
+Parsing Verilog input from `memory_mapped.v' to AST representation.
+Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+Generating RTLIL representation for module `\$paramod$039fa9467e481f5c98ad0b1fcf7bcc89e410344c\VX_stream_omega'.
+Generating RTLIL representation for module `\$paramod$05c35412bf7c9ea7c5fd4c2d0c32a37a8175c473\VX_demux'.
+Generating RTLIL representation for module `\$paramod$078f8aa245dc249c1912f1bd55b781cff2e9a31a\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$08596f2c38b0dc5591b183faaf9014cab6e94c52\VX_pipe_buffer'.
+Generating RTLIL representation for module `\$paramod$08b93a8d9b8242baf7187c7d9889d1e8674a6887\VX_transpose'.
+Generating RTLIL representation for module `\$paramod$0aa72845816a52f50afe1b276c747c23e7cbcf03\VX_cache_bank'.
+Generating RTLIL representation for module `\$paramod$0ccedf2cc1161958b90196a9c960fafb6ef36e48\VX_stream_xbar'.
+Generating RTLIL representation for module `\$paramod$1315a9aa8d9d3583b84135839cca53415170d9f7\VX_cache_bank'.
+Generating RTLIL representation for module `\$paramod$143fef4202790df35b73df9e3f7c79d8e59fc630\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$191f3722cfa5306deaf94b8f3f1b11e1205d62d9\VX_pending_size'.
+Generating RTLIL representation for module `\$paramod$1a5a16a803917bc2ab61576c55679f047d414e17\VX_cache_repl'.
+Generating RTLIL representation for module `\$paramod$1c0294520ddb5e7e24025009ccc13c5f66be71e9\VX_rr_arbiter'.
+Generating RTLIL representation for module `\$paramod$1c129cbe3c13e918f6f58c22cec87da6d0dc2968\VX_pipe_buffer'.
+Generating RTLIL representation for module `\$paramod$27430f8fe696ec85d0033b9631f9fd36f4f0f536\VX_demux'.
+Generating RTLIL representation for module `\$paramod$2bc383372be481e9200e83405c54b35d6a17d683\VX_find_first'.
+Generating RTLIL representation for module `\$paramod$2ffa7edd778b5e81a8cdab4ccfb86a7914e1045b\VX_fifo_queue'.
+Generating RTLIL representation for module `\$paramod$30203ee802af63e9cbd0b2bdc9ac64690f3cf4f2\VX_dp_ram'.
+Generating RTLIL representation for module `\$paramod$313a28059b01fdefb413f913bfc98d458b737f2b\VX_bits_concat'.
+Generating RTLIL representation for module `\$paramod$3bf978d06d69c310bd33364606323f5edcf46813\VX_elastic_buffer'.
+Generating RTLIL representation for module `\$paramod$46190cb673f9c7ed3c34d70411f5c1d9ef92d339\VX_elastic_buffer'.
+Generating RTLIL representation for module `\$paramod$48030af9651bbd172105c590ccc3ef3ddafff7fa\VX_cache_mshr'.
+Generating RTLIL representation for module `\$paramod$4edebef15956c15269af34fb9e6fe1a4a2dd8619\VX_dp_ram'.
+Generating RTLIL representation for module `\$paramod$50e8f512df8ecca3ac08a3b5b379323729f41eb0\VX_pending_size'.
+Generating RTLIL representation for module `\$paramod$52b254b2914d5d861c42ecd2b9ad68323f1e579b\VX_elastic_buffer'.
+Generating RTLIL representation for module `\$paramod$52d39423f409ddfec64561ac274a7126bd772bff\VX_pending_size'.
+Generating RTLIL representation for module `\$paramod$537eff2b0ebc99f2a44b1c3afa45599fa5cc7e76\VX_stream_omega'.
+Generating RTLIL representation for module `\$paramod$5ad10f728d1a483c3ab79588c2a3f100091731b5\VX_lzc'.
+Generating RTLIL representation for module `\$paramod$5ea12a4135802a008990653c2581985a71531cb3\VX_lzc'.
+Generating RTLIL representation for module `\$paramod$5ef17900756769164fd7ce4d45f91a9e7ee6ba08\VX_find_first'.
+Generating RTLIL representation for module `\$paramod$6806f8c0a6360dec576b8f7d91639ab818b8dd83\VX_reduce_tree'.
+Generating RTLIL representation for module `\$paramod$685d923659ba90535c47b627fe5bf80f2bfb8866\VX_elastic_buffer'.
+Generating RTLIL representation for module `\$paramod$6fa418a8ffdf21b1f7010e33a25d7c7156612bd2\VX_popcount'.
+Generating RTLIL representation for module `\$paramod$7063b6c97ab259b83fcc31169a9f56c9a4803c9c\VX_stream_omega'.
+Generating RTLIL representation for module `\$paramod$71496c2bf63b9553849fdef82f6e960f869586cd\VX_dp_ram'.
+Generating RTLIL representation for module `\$paramod$718ab308ecbd04bf373dceaffb345e16cc88006b\VX_dp_ram'.
+Generating RTLIL representation for module `\$paramod$723c0e31f20dc85b5d9e7a929601ab72bfa5a203\VX_reduce_tree'.
+Generating RTLIL representation for module `\$paramod$754cbae416ad7fe1023a8535991cfffaafac8aa5\VX_elastic_buffer'.
+Generating RTLIL representation for module `\$paramod$7d7efec7b81e1d154b6f7deb1ad1b37306c3600f\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$8a377db29a51a1daa7f3a4b957c1c53ff4badb6c\VX_generic_arbiter'.
+Generating RTLIL representation for module `\$paramod$8d1d7f6b879f0c7f440aa5c5d0c6d8bc3f577442\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$92bf2731daf2300fbb1a61bae8da3404f5228f51\VX_rr_arbiter'.
+Generating RTLIL representation for module `\$paramod$94e41889937d581add9759c2a6e21cca1dbe79cc\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$97a510f0772bd4f8439e2c3acb6758bfbe72ec23\VX_cache_mshr'.
+Generating RTLIL representation for module `\$paramod$9974d0ff72c530528c3438dd701f31b04354a852\VX_cache_flush'.
+Generating RTLIL representation for module `\$paramod$9e36c2db9c393aecd00c2009bfb0f77ff4eccb42\VX_dp_ram'.
+Generating RTLIL representation for module `\$paramod$a0b119d8f2a89b9f0a4a69df83a3572131353f70\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$a2da1d10672765609243140df9ac8815b553ca76\VX_reduce_tree'.
+Generating RTLIL representation for module `\$paramod$a363713c732262a01106f72ddb845d70cc073651\VX_reduce_tree'.
+Generating RTLIL representation for module `\$paramod$a75b0e008cc5949af1186cbaf35f1ac1abcff131\VX_fifo_queue'.
+Generating RTLIL representation for module `\$paramod$ab8530e35468cd7866955cf0519cd7712815029e\VX_popcount'.
+Generating RTLIL representation for module `\$paramod$ac545947ccdd452a12c516f0d6e5e86cbdc3b40e\VX_sp_ram'.
+Generating RTLIL representation for module `\$paramod$b1c3588e69192f6fa00c7669f0f59390da600fe8\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$b600202fb7c0e6f2c311ca457b34707aa1f6e5d4\VX_cache_bank'.
+Generating RTLIL representation for module `\$paramod$b7980b03c19d8d67d84cce17595091ca852acf1e\VX_elastic_buffer'.
+Generating RTLIL representation for module `\$paramod$b7f20139cbc7ab74e65c3dec34f02badebd4a7a8\VX_stream_xbar'.
+Generating RTLIL representation for module `\$paramod$b82923cdadc941788a92f1181cd0b71b36363d9c\VX_reduce_tree'.
+Generating RTLIL representation for module `\$paramod$bb64bfe70c439eda6ede2ff4f7446da0eb23e2ec\VX_amo_alu'.
+Generating RTLIL representation for module `\$paramod$c1a039f0b3bfa9f68ae8519263c8763cb84a7b9c\VX_stream_arb'.
+Generating RTLIL representation for module `\$paramod$c2d38e3ecd766fabc71490570569b3e51830a5de\VX_stream_xbar'.
+Generating RTLIL representation for module `\$paramod$c380a89da1027ed54f0fabbd0eff3bff4ba5fcd0\VX_stream_arb'.
+Generating RTLIL representation for module `\$paramod$c3b208b83ee07af0e2a43fb8a7e6338613b2ca2d\VX_cache_tags'.
+Generating RTLIL representation for module `\$paramod$c4ba98ee1bebf7d6819ad9f158c88038be0b1f9c\VX_stream_arb'.
+Generating RTLIL representation for module `\$paramod$c596e27c07ab13adb3d0440fba59b4f55dae3e2d\VX_dp_ram'.
+Generating RTLIL representation for module `\$paramod$c7d73feb3f2c67db13d0b28b0e910d96a40ea2d3\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$ca4ec669511baffbab2f1e65fa5abeb91c26712a\VX_pipe_buffer'.
+Generating RTLIL representation for module `\$paramod$cfa80cbcd48720a38adcb4d354a54f9250264452\VX_stream_arb'.
+Generating RTLIL representation for module `\$paramod$d10b34ed20ea4fb0d5cd7725337d64ec93c81a0d\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$d34ebf9aa2a865a9b003ebc61f77114132681869\VX_stream_xbar'.
+Generating RTLIL representation for module `\$paramod$d3ce5d54105a40243a734c345183889b2b37efe0\VX_generic_arbiter'.
+Generating RTLIL representation for module `\$paramod$d63101ef41f94c959b999fb2b73b4785947a56be\VX_pipe_buffer'.
+Generating RTLIL representation for module `\$paramod$d6db7cf37f560be36a1835fb18277b49f2391e6a\VX_cache_flush'.
+Generating RTLIL representation for module `\$paramod$d823c2c9135399e137e6696cff134e6c010aba76\VX_popcount'.
+Generating RTLIL representation for module `\$paramod$da381d0598b1d6b73480837e68b37fa233d93ad1\VX_cache_mshr'.
+Generating RTLIL representation for module `\$paramod$dac9f6f9236c767811bcda42b84efdf43ca36910\VX_cache_flush'.
+Generating RTLIL representation for module `\$paramod$dccbfc10ed74592a4c7115249e2e3a052163293f\VX_cache_data'.
+Generating RTLIL representation for module `\$paramod$e03889c5ab49120584e5dea7b192e0994b659c05\VX_pipe_register'.
+Generating RTLIL representation for module `\$paramod$e0bea3b035dee89ede1abbe389eee32b8581f470\VX_dp_ram'.
+Generating RTLIL representation for module `\$paramod$e6f0caefe0f96d9e8e417bc9c55146e96d23eb5d\VX_cache_flush'.
+Generating RTLIL representation for module `\$paramod$e887a4dc38e55d571e6a6e0b4f7a83e994cbb24b\VX_cache_amo'.
+Generating RTLIL representation for module `\$paramod$ea873642e9c1aa8aff21d7dfb3c8faf4c3dc5657\VX_transpose'.
+Generating RTLIL representation for module `\$paramod$ea982007100abf8aeda5ab03bf6946f2e266344c\VX_cache_bank'.
+Generating RTLIL representation for module `\$paramod$edf6e590a98324aaac7fb5e31ccdafb5123dede1\VX_pipe_buffer'.
+Generating RTLIL representation for module `\$paramod$ef7e1021065e2a113deb79f655eb9982db433cb6\VX_amo_unit'.
+Generating RTLIL representation for module `\$paramod$f1e4bfc9454facd0608c572446b320139112f00e\VX_cache_mshr'.
+Generating RTLIL representation for module `\$paramod$f22e1358bd4cb16ed50a6de6483cf44103ed3746\VX_pipe_buffer'.
+Generating RTLIL representation for module `\$paramod$fcf61a79fd1fd2f320493a59b018429c90e6a7be\VX_demux'.
+Generating RTLIL representation for module `\$paramod\VX_onehot_encoder\N=s32'00000000000000000000000000000100'.
+Generating RTLIL representation for module `\$paramod\VX_pipe_register\DATAW=s32'00000000000000000000000001000000'.
+Generating RTLIL representation for module `\$paramod\VX_priority_encoder\N=s32'00000000000000000000000000000001'.
+Generating RTLIL representation for module `\$paramod\VX_priority_encoder\N=s32'00000000000000000000000000001000'.
+Generating RTLIL representation for module `\$paramod\VX_priority_encoder\N=s32'00000000000000000000000000010000'.
+Generating RTLIL representation for module `\$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000000001010011\OUT_REG=1'1'.
+Generating RTLIL representation for module `\$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000000001010110\OUT_REG=1'1'.
+Generating RTLIL representation for module `\$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000000010000101\OUT_REG=1'0'.
+Generating RTLIL representation for module `\$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000001000001001\OUT_REG=1'0'.
+Generating RTLIL representation for module `\$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000001001110001\OUT_REG=1'1'.
+Generating RTLIL representation for module `\VX_cache_top'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \VX_cache_top
+Used module:     \$paramod$7063b6c97ab259b83fcc31169a9f56c9a4803c9c\VX_stream_omega
+Used module:         \$paramod$0ccedf2cc1161958b90196a9c960fafb6ef36e48\VX_stream_xbar
+Used module:             \$paramod$ea873642e9c1aa8aff21d7dfb3c8faf4c3dc5657\VX_transpose
+Used module:             \$paramod$cfa80cbcd48720a38adcb4d354a54f9250264452\VX_stream_arb
+Used module:                 \$paramod$3bf978d06d69c310bd33364606323f5edcf46813\VX_elastic_buffer
+Used module:                     \$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000001000001001\OUT_REG=1'0
+Used module:                     \$paramod$ca4ec669511baffbab2f1e65fa5abeb91c26712a\VX_pipe_buffer
+Used module:                 \$paramod$d3ce5d54105a40243a734c345183889b2b37efe0\VX_generic_arbiter
+Used module:                     \$paramod$1c0294520ddb5e7e24025009ccc13c5f66be71e9\VX_rr_arbiter
+Used module:             \$paramod$05c35412bf7c9ea7c5fd4c2d0c32a37a8175c473\VX_demux
+Used module:             \$paramod$ab8530e35468cd7866955cf0519cd7712815029e\VX_popcount
+Used module:             \$paramod$e03889c5ab49120584e5dea7b192e0994b659c05\VX_pipe_register
+Used module:         \$paramod$d823c2c9135399e137e6696cff134e6c010aba76\VX_popcount
+Used module:         \$paramod$a0b119d8f2a89b9f0a4a69df83a3572131353f70\VX_pipe_register
+Used module:     \$paramod$537eff2b0ebc99f2a44b1c3afa45599fa5cc7e76\VX_stream_omega
+Used module:         \$paramod$c2d38e3ecd766fabc71490570569b3e51830a5de\VX_stream_xbar
+Used module:             \$paramod$c4ba98ee1bebf7d6819ad9f158c88038be0b1f9c\VX_stream_arb
+Used module:                 \$paramod$52b254b2914d5d861c42ecd2b9ad68323f1e579b\VX_elastic_buffer
+Used module:                     \$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000001001110001\OUT_REG=1'1
+Used module:                     \$paramod$1c129cbe3c13e918f6f58c22cec87da6d0dc2968\VX_pipe_buffer
+Used module:     \$paramod$313a28059b01fdefb413f913bfc98d458b737f2b\VX_bits_concat
+Used module:     \$paramod$46190cb673f9c7ed3c34d70411f5c1d9ef92d339\VX_elastic_buffer
+Used module:         \$paramod$edf6e590a98324aaac7fb5e31ccdafb5123dede1\VX_pipe_buffer
+Used module:         \$paramod$2ffa7edd778b5e81a8cdab4ccfb86a7914e1045b\VX_fifo_queue
+Used module:             \$paramod$191f3722cfa5306deaf94b8f3f1b11e1205d62d9\VX_pending_size
+Used module:             \$paramod$30203ee802af63e9cbd0b2bdc9ac64690f3cf4f2\VX_dp_ram
+Used module:     \$paramod$ea982007100abf8aeda5ab03bf6946f2e266344c\VX_cache_bank
+Used module:         \$paramod\VX_priority_encoder\N=s32'00000000000000000000000000000001
+Used module:         \$paramod\VX_onehot_encoder\N=s32'00000000000000000000000000000100
+Used module:         \$paramod$7d7efec7b81e1d154b6f7deb1ad1b37306c3600f\VX_pipe_register
+Used module:         \$paramod$d10b34ed20ea4fb0d5cd7725337d64ec93c81a0d\VX_pipe_register
+Used module:         \$paramod$078f8aa245dc249c1912f1bd55b781cff2e9a31a\VX_pipe_register
+Used module:         \$paramod$143fef4202790df35b73df9e3f7c79d8e59fc630\VX_pipe_register
+Used module:         \$paramod$52d39423f409ddfec64561ac274a7126bd772bff\VX_pending_size
+Used module:         \$paramod$a75b0e008cc5949af1186cbaf35f1ac1abcff131\VX_fifo_queue
+Used module:             \$paramod$50e8f512df8ecca3ac08a3b5b379323729f41eb0\VX_pending_size
+Used module:             \$paramod$71496c2bf63b9553849fdef82f6e960f869586cd\VX_dp_ram
+Used module:         \$paramod\VX_pipe_register\DATAW=s32'00000000000000000000000001000000
+Used module:         \$paramod$27430f8fe696ec85d0033b9631f9fd36f4f0f536\VX_demux
+Used module:         \$paramod$e887a4dc38e55d571e6a6e0b4f7a83e994cbb24b\VX_cache_amo
+Used module:             \$paramod$94e41889937d581add9759c2a6e21cca1dbe79cc\VX_pipe_register
+Used module:             \$paramod\VX_priority_encoder\N=s32'00000000000000000000000000001000
+Used module:                 \$paramod$5ea12a4135802a008990653c2581985a71531cb3\VX_lzc
+Used module:                     \$paramod$5ef17900756769164fd7ce4d45f91a9e7ee6ba08\VX_find_first
+Used module:             \$paramod$ef7e1021065e2a113deb79f655eb9982db433cb6\VX_amo_unit
+Used module:                 \$paramod$c596e27c07ab13adb3d0440fba59b4f55dae3e2d\VX_dp_ram
+Used module:                 \$paramod$bb64bfe70c439eda6ede2ff4f7446da0eb23e2ec\VX_amo_alu
+Used module:         \$paramod$b7980b03c19d8d67d84cce17595091ca852acf1e\VX_elastic_buffer
+Used module:             \$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000000001010011\OUT_REG=1'1
+Used module:             \$paramod$08596f2c38b0dc5591b183faaf9014cab6e94c52\VX_pipe_buffer
+Used module:         \$paramod$c3b208b83ee07af0e2a43fb8a7e6338613b2ca2d\VX_cache_tags
+Used module:             \$paramod$e0bea3b035dee89ede1abbe389eee32b8581f470\VX_dp_ram
+Used module:             \$paramod$4edebef15956c15269af34fb9e6fe1a4a2dd8619\VX_dp_ram
+Used module:             \$paramod$c7d73feb3f2c67db13d0b28b0e910d96a40ea2d3\VX_pipe_register
+Used module:             \$paramod$b1c3588e69192f6fa00c7669f0f59390da600fe8\VX_pipe_register
+Used module:             \$paramod$8d1d7f6b879f0c7f440aa5c5d0c6d8bc3f577442\VX_pipe_register
+Used module:         \$paramod$1a5a16a803917bc2ab61576c55679f047d414e17\VX_cache_repl
+Used module:             \$paramod$9e36c2db9c393aecd00c2009bfb0f77ff4eccb42\VX_dp_ram
+Used module:         \$paramod$da381d0598b1d6b73480837e68b37fa233d93ad1\VX_cache_mshr
+Used module:             \$paramod\VX_priority_encoder\N=s32'00000000000000000000000000010000
+Used module:                 \$paramod$5ad10f728d1a483c3ab79588c2a3f100091731b5\VX_lzc
+Used module:                     \$paramod$2bc383372be481e9200e83405c54b35d6a17d683\VX_find_first
+Used module:             \$paramod$718ab308ecbd04bf373dceaffb345e16cc88006b\VX_dp_ram
+Used module:             \$paramod$b82923cdadc941788a92f1181cd0b71b36363d9c\VX_reduce_tree
+Used module:                 \$paramod$a2da1d10672765609243140df9ac8815b553ca76\VX_reduce_tree
+Used module:                     \$paramod$6806f8c0a6360dec576b8f7d91639ab818b8dd83\VX_reduce_tree
+Used module:                         \$paramod$723c0e31f20dc85b5d9e7a929601ab72bfa5a203\VX_reduce_tree
+Used module:                             \$paramod$a363713c732262a01106f72ddb845d70cc073651\VX_reduce_tree
+Used module:         \$paramod$9974d0ff72c530528c3438dd701f31b04354a852\VX_cache_flush
+Used module:         \$paramod$dccbfc10ed74592a4c7115249e2e3a052163293f\VX_cache_data
+Used module:             \$paramod$ac545947ccdd452a12c516f0d6e5e86cbdc3b40e\VX_sp_ram
+Used module:     \$paramod$0aa72845816a52f50afe1b276c747c23e7cbcf03\VX_cache_bank
+Used module:         \$paramod$f1e4bfc9454facd0608c572446b320139112f00e\VX_cache_mshr
+Used module:         \$paramod$dac9f6f9236c767811bcda42b84efdf43ca36910\VX_cache_flush
+Used module:     \$paramod$1315a9aa8d9d3583b84135839cca53415170d9f7\VX_cache_bank
+Used module:         \$paramod$97a510f0772bd4f8439e2c3acb6758bfbe72ec23\VX_cache_mshr
+Used module:         \$paramod$d6db7cf37f560be36a1835fb18277b49f2391e6a\VX_cache_flush
+Used module:     \$paramod$b600202fb7c0e6f2c311ca457b34707aa1f6e5d4\VX_cache_bank
+Used module:         \$paramod$48030af9651bbd172105c590ccc3ef3ddafff7fa\VX_cache_mshr
+Used module:         \$paramod$e6f0caefe0f96d9e8e417bc9c55146e96d23eb5d\VX_cache_flush
+Used module:     \$paramod$039fa9467e481f5c98ad0b1fcf7bcc89e410344c\VX_stream_omega
+Used module:         \$paramod$d34ebf9aa2a865a9b003ebc61f77114132681869\VX_stream_xbar
+Used module:             \$paramod$c380a89da1027ed54f0fabbd0eff3bff4ba5fcd0\VX_stream_arb
+Used module:                 \$paramod$685d923659ba90535c47b627fe5bf80f2bfb8866\VX_elastic_buffer
+Used module:                     \$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000000001010110\OUT_REG=1'1
+Used module:                     \$paramod$d63101ef41f94c959b999fb2b73b4785947a56be\VX_pipe_buffer
+Used module:     \$paramod$b7f20139cbc7ab74e65c3dec34f02badebd4a7a8\VX_stream_xbar
+Used module:         \$paramod$08b93a8d9b8242baf7187c7d9889d1e8674a6887\VX_transpose
+Used module:         \$paramod$c1a039f0b3bfa9f68ae8519263c8763cb84a7b9c\VX_stream_arb
+Used module:             \$paramod$754cbae416ad7fe1023a8535991cfffaafac8aa5\VX_elastic_buffer
+Used module:                 \$paramod\VX_stream_buffer\DATAW=s32'00000000000000000000000010000101\OUT_REG=1'0
+Used module:                 \$paramod$f22e1358bd4cb16ed50a6de6483cf44103ed3746\VX_pipe_buffer
+Used module:             \$paramod$8a377db29a51a1daa7f3a4b957c1c53ff4badb6c\VX_generic_arbiter
+Used module:                 \$paramod$92bf2731daf2300fbb1a61bae8da3404f5228f51\VX_rr_arbiter
+Used module:         \$paramod$fcf61a79fd1fd2f320493a59b018429c90e6a7be\VX_demux
+Used module:         \$paramod$6fa418a8ffdf21b1f7010e33a25d7c7156612bd2\VX_popcount
+ERROR: Module `\$__RAMGEM_SYNC_' referenced in module `\$paramod$f1e4bfc9454facd0608c572446b320139112f00e\VX_cache_mshr' in cell `\next_index.0.0' is not part of the design.

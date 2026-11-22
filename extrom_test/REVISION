@@ -1,0 +1,47 @@
+case: extrom_test
+design: extrom_test_top (extrom_test.v)
+cells: \$GEM_EXTROM_ (combinational 32-bit ROM, contents = table.bin)
+       DFF (posedge register)
+ports: clk, rst, addr[3:0] -> q[31:0], qd[31:0]
+
+expected_stim.vcd   (exact stimulus fed to the DUT for expected.vcd)
+  clk     : 10 ns period, posedge at 5, 15, 25 ...
+  rst     : 1 until 12 ns, then 0
+  addr    : 0 at 0 ns, then i at 10*i ns for i=1..15, back to 0 at 160 ns
+  length  : 175 ns ($finish)
+  scope   : gem_top_module (flat)
+
+expected.vcd
+  same timestamps, adds q (combinational table[addr]) and qd (q registered
+  on posedge). Whole-vector declarations, explicit #t timestamps, changes
+  only. Checked against table.bin (q == 0x1000+addr) and for one-cycle
+  register latency at every posedge.
+
+table.bin
+  16 little-endian u32 words, word i = 0x00001000 + i.
+
+regenerate
+  sim/run.sh   (Verilator 5.055 + conda gcc12; RTL + behavioral cells;
+                sim/vcd_split.py flattens names, validates the dump and the
+                expected.vcd/expected_stim.vcd pair)
+
+verified
+  Verilator golden compared with an independent Icarus Verilog run of the
+  same RTL/cells: 37 timestamps, clk/rst/addr/q/qd, 0 mismatches.
+
+note on stimulus pairing
+  expected.vcd must be replayed with expected_stim.vcd. The archived
+  sim/legacy/extrom_test.vcd is a different stimulus: its addr transitions
+  fall at 20/30/40 ns (one cycle later, and it only sweeps 0..7), so pairing
+  it with this golden shifts every sample by one cycle. run.sh re-checks the
+  published pair (inputs identical, q == table[addr], qd one posedge later).
+
+sha256
+  5a6ea8a6968939f17792c2c640a4974c10e1fd229cd42b7b52e4f46a243a833e  extrom_test.v
+  8e4540791317663dd257d04ec76f1fb6f65a0e6b0d13ca865df5f739d28755f6  table.bin
+  6988891ec69a3a3d01f3bf03c4d1bec909c921179448be37149255e0a34b8482  test.gemparts
+  c6a5fe301c0f54435e8f195442318b42b5d5b5f091e39191b809a2e3e9b4c61e  expected_stim.vcd
+  2724d00648137ee304ed96cda23e0b0f35b8c8c33b15181eeff59af2682ee95b  expected.vcd
+
+revision
+  2026-11-21  Verilator reference line for the EXTROM GPU-channel case.

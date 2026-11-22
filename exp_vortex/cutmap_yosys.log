@@ -1,0 +1,503 @@
+12:10:24 [INFO] Simulator args:
+SimulatorArgs {
+    netlist_verilog: "gatelevel_clean.gv",
+    top_module: Some(
+        "Vortex",
+    ),
+    level_split: [],
+    parts_out: "vortex_yosys.gemparts",
+    max_stage_degrad: 0,
+}
+12:10:27 [WARN] (NL_SV_LIT) X literal unsupported, treating as 0
+12:10:27 [WARN] Further warn (NL_SV_LIT) will be suppressed.
+12:10:28 [WARN] (NL_SV_NETIO_UNDRIV) There are 14110 nets without driving pins.
+12:10:28 [INFO] inferred clock port clk (posedge)
+netlist has 2051299 pins, 659556 aig pins, 570028 and gates
+12:10:29 [INFO] interactive partitioning stage 0-max
+12:10:29 [INFO] current: 81636 endpoints, try 273 parts
+12:10:30 [DEBUG] cut_map_interactive: [src/bin/cut_map_interactive.rs:20] invoking partitioner (#parts 273)
+*******************************************************************************
+*                            Partitioning Context                             *
+*******************************************************************************
+Partitioning Parameters:
+  Hypergraph:                         
+  Mode:                               direct_kway
+  Objective:                          soed
+  Gain Policy:                        soed
+  Input File Format:                  hMetis
+  Instance Type:                      hypergraph
+  Preset Type:                        deterministic
+  Partition Type:                     multilevel_hypergraph_partitioning
+  k:                                  273
+  epsilon:                            0.2
+  seed:                               0
+  Number of V-Cycles:                 0
+  Ignore HE Size Threshold:           1000
+  Large HE Size Threshold:            816
+-------------------------------------------------------------------------------
+Preprocessing Parameters:
+  Use Community Detection:            true
+  Disable C. D. for Mesh Graphs:      true
+
+  Community Detection Parameters:
+    Edge Weight Function:                uniform
+    Maximum Louvain-Pass Iterations:     5
+    Minimum Vertex Move Fraction:        0.01
+    Vertex Degree Sampling Threshold:    200000
+    Number of subrounds (deterministic): 16
+-------------------------------------------------------------------------------
+Coarsening Parameters:
+  Algorithm:                          deterministic_multilevel_coarsener
+  Use Adaptive Edge Size:             true
+  Max Allowed Weight Multiplier:      1
+  Maximum Allowed Hypernode Weight:   17
+  Contraction Limit Multiplier:       160
+  Deep ML Contraction Limit Multi.:   4294967295
+  Contraction Limit:                  43680
+  Minimum Shrink Factor:              1.01
+  Maximum Shrink Factor:              2.5
+  Vertex Degree Sampling Threshold:   200000
+  Number of subrounds (deterministic):3
+
+  Rating Parameters:
+    Rating Function:                  heavy_edge
+    Heavy Node Penalty:               no_penalty
+    Acceptance Policy:                best_prefer_unmatched
+-------------------------------------------------------------------------------
+Initial Partitioning Parameters:
+  Initial Partitioning Mode:          recursive_bipartitioning
+  Number of Runs:                     20
+  Use Adaptive IP Runs:               false
+  Perform Refinement On Best:         false
+  Fm Refinement Rounds:               3
+  Remove Degree-Zero HNs Before IP:   true
+  Maximum Iterations of LP IP:        20
+  Initial Block Size of LP IP:        5
+
+Initial Partitioning Refinement Parameters:
+  Rebalancing Algorithm:              do_nothing
+  Refine Until No Improvement:        false
+  Relative Improvement Threshold:     0
+  Maximum Batch Size:                 1000
+  Min Border Vertices Per Thread:     0
+
+  Label Propagation Parameters:
+    Algorithm:                        deterministic
+    Maximum Iterations:               5
+    Unconstrained:                    false
+    Rebalancing:                      true
+    HE Size Activation Threshold:     100
+    Relative Improvement Threshold:   -1
+
+  FM Parameters: 
+    Algorithm:                        fm_do_nothing
+
+  Flow Parameters: 
+    Algorithm:                        do_nothing
+
+-------------------------------------------------------------------------------
+Refinement Parameters:
+  Rebalancing Algorithm:              advanced_rebalancer
+  Refine Until No Improvement:        false
+  Relative Improvement Threshold:     0
+  Maximum Batch Size:                 1000
+  Min Border Vertices Per Thread:     0
+
+  Label Propagation Parameters:
+    Algorithm:                        deterministic
+    Maximum Iterations:               5
+    Unconstrained:                    false
+    Rebalancing:                      true
+    HE Size Activation Threshold:     100
+    Relative Improvement Threshold:   -1
+
+  FM Parameters: 
+    Algorithm:                        fm_do_nothing
+
+  Flow Parameters: 
+    Algorithm:                        do_nothing
+-------------------------------------------------------------------------------
+Shared Memory Parameters:             
+  Number of Threads:                  20
+  Use Localized Random Shuffle:       false
+  Random Shuffle Block Size:          2
+------------------------------------------------------------------------------- 
+
+******************************************************************************** 
+*                                    Input                                     * 
+******************************************************************************** 
+Hypergraph Information 
+Name :  
+# HNs : 81636 # HEs : 101967 # pins: 2499601 # graph edges: 41116 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 0           
+| Q1 = 2            | Q1 = 1            | Q1 = 5            | Q1 = 4           
+| med= 3            | med= 1            | med= 10           | med= 4           
+| Q3 = 15           | Q3 = 1            | Q3 = 27           | Q3 = 10          
+| max= 1000         | max= 832          | max= 761          | max= 1873        
+| avg= 24.5138      | avg= 2.84283      | avg= 30.6189      | avg= 8.62051     
+| sd = 87.8664      | sd = 9.26314      | sd = 74.8192      | sd = 21.0518     
+
+******************************************************************************** 
+*                              Preprocessing...                                * 
+******************************************************************************** 
+# Communities : 149 
+# HNs Per Community # Internal Pins     Internal Degree Sum 
+| min= 1            | min= 0            | min= 0           
+| Q1 = 17           | Q1 = 494          | Q1 = 494         
+| med= 181          | med= 8675         | med= 8675        
+| Q3 = 244          | Q3 = 13255        | Q3 = 13255       
+| max= 11581        | max= 518434       | max= 518434      
+| avg= 547.893      | avg= 16775.8      | avg= 16775.8     
+| sd = 1605.27      | sd = 46633.6      | sd = 46633.6     
+Performed single-node/large HE removal and degree-zero HN contractions: 
+[1m[31m  # removed 0 single-pin hyperedges during hypergraph file parsing [0m 
+[1m[31m  # removed 0 large hyperedges with |e| > 50000 [0m 
+[1m[31m  # contracted 33 hypernodes with d(v) = 0 and w(v) = 1 [0m 
+-------------------------------------------------------------------------------- 
+******************************************************************************** 
+*                                Coarsening...                                 * 
+******************************************************************************** 
+Hypergraph Information 
+Name : Coarsened Hypergraph 
+# HNs : 43623 # HEs : 79194 # pins: 1811444 # graph edges: 30719 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 1           
+| Q1 = 2            | Q1 = 1            | Q1 = 9            | Q1 = 11          
+| med= 3            | med= 1            | med= 21           | med= 14          
+| Q3 = 17           | Q3 = 3            | Q3 = 54           | Q3 = 16          
+| max= 1000         | max= 832          | max= 731          | max= 1873        
+| avg= 22.8735      | avg= 3.45841      | avg= 41.525       | avg= 16.1315     
+| sd = 65.4874      | sd = 10.7618      | sd = 69.6697      | sd = 27.649      
+
+******************************************************************************** 
+*                           Initial Partitioning...                            * 
+******************************************************************************** 
+Initial Partitioning Results: 
+soed       = 143005 
+imbalance = 0.199767 
+Part sizes and weights: 
+Avg Block Weight = 2577
+Min Block Weight = 1214 <= 3093 (Block 132)
+Max Block Weight = 3093 <= 3093 (Block 137)
+ 
+Initial Partitioning Algorithm Summary: 
+Number of Initial Partitioning Calls = 272 
+Average Number of Thread per IP Call = 7.41176 
+ 
+[1mAlgorithm                      Avg. Quality    Total Time (s)  Total Best Total Best (%)[0m
+greedy_round_robin_fm          1299.93         27.0136         63         23.1618         
+greedy_global_fm               1433.14         29.0861         18         6.61765         
+greedy_sequential_fm           1443.4          29.0263         20         7.35294         
+random                         2800.13         3.55276         6          2.20588         
+bfs                            1835.84         7.45992         24         8.82353         
+label_propagation              1647.64         115.592         22         8.08824         
+greedy_round_robin_max_net     1253.03         22.5606         67         24.6324         
+greedy_global_max_net          1127.11         22.0323         27         9.92647         
+greedy_sequential_max_net      1125.35         22.3354         25         9.19118         
+
+******************************************************************************** 
+*                               Local Search...                                * 
+******************************************************************************** 
+Local Search Results: 
+soed       = 131563 
+imbalance = 0.199767 
+Part sizes and weights: 
+Avg Block Weight = 2577
+Min Block Weight = 613 <= 3093 (Block 132)
+Max Block Weight = 3093 <= 3093 (Block 137)
+ 
+Hypergraph Information 
+Name : Uncoarsened Hypergraph 
+# HNs : 81636 # HEs : 101967 # pins: 2499601 # graph edges: 41116 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 0           
+| Q1 = 2            | Q1 = 1            | Q1 = 5            | Q1 = 4           
+| med= 3            | med= 1            | med= 10           | med= 4           
+| Q3 = 15           | Q3 = 1            | Q3 = 27           | Q3 = 10          
+| max= 1000         | max= 832          | max= 761          | max= 1873        
+| avg= 24.5138      | avg= 2.84283      | avg= 30.6189      | avg= 8.62051     
+| sd = 87.8664      | sd = 9.26314      | sd = 74.8192      | sd = 21.0518     
+-------------------------------------------------------------------------------- 
+12:11:13 [INFO] interactive partition completed: 273 in total. merging started.
+12:11:22 [INFO] merged partition 0 with 132
+12:11:24 [INFO] merged partition 0 with 202
+12:11:26 [INFO] merged partition 0 with 114
+12:11:29 [INFO] merged partition 0 with 97
+12:11:32 [INFO] merged partition 0 with 90
+12:11:35 [INFO] merged partition 0 with 228
+12:11:38 [INFO] merged partition 0 with 211
+12:11:40 [INFO] merged partition 0 with 207
+12:11:43 [INFO] merged partition 0 with 26
+12:11:46 [INFO] merged partition 0 with 109
+12:11:47 [INFO] part 0: #stages 8
+12:11:47 [INFO] merged partition 1 with 245
+12:11:49 [INFO] merged partition 1 with 76
+12:11:51 [INFO] merged partition 1 with 248
+12:11:54 [INFO] merged partition 1 with 194
+12:11:57 [INFO] merged partition 1 with 100
+12:12:00 [INFO] merged partition 1 with 117
+12:12:03 [INFO] merged partition 1 with 208
+12:12:05 [INFO] merged partition 1 with 251
+12:12:06 [INFO] part 1: #stages 6
+12:12:06 [INFO] merged partition 2 with 9
+12:12:08 [INFO] merged partition 2 with 68
+12:12:10 [INFO] merged partition 2 with 138
+12:12:14 [INFO] merged partition 2 with 185
+12:12:20 [INFO] merged partition 2 with 126
+12:12:25 [INFO] merged partition 2 with 116
+12:12:30 [INFO] merged partition 2 with 102
+12:12:34 [INFO] merged partition 2 with 119
+12:12:37 [INFO] merged partition 2 with 99
+12:12:38 [INFO] part 2: #stages 10
+12:12:39 [INFO] merged partition 3 with 249
+12:12:40 [INFO] merged partition 3 with 48
+12:12:43 [INFO] merged partition 3 with 235
+12:12:46 [INFO] merged partition 3 with 258
+12:12:49 [INFO] merged partition 3 with 259
+12:12:53 [INFO] merged partition 3 with 145
+12:12:56 [INFO] merged partition 3 with 39
+12:12:57 [INFO] part 3: #stages 8
+12:12:58 [INFO] merged partition 4 with 33
+12:13:00 [INFO] merged partition 4 with 64
+12:13:03 [INFO] merged partition 4 with 30
+12:13:08 [INFO] merged partition 4 with 209
+12:13:12 [INFO] merged partition 4 with 206
+12:13:15 [INFO] merged partition 4 with 205
+12:13:18 [INFO] merged partition 4 with 67
+12:13:20 [INFO] merged partition 4 with 250
+12:13:21 [INFO] part 4: #stages 8
+12:13:22 [INFO] merged partition 5 with 118
+12:13:24 [INFO] merged partition 5 with 225
+12:13:27 [INFO] merged partition 5 with 231
+12:13:29 [INFO] merged partition 5 with 28
+12:13:30 [INFO] merged partition 5 with 16
+12:13:31 [INFO] part 5: #stages 6
+12:13:32 [INFO] merged partition 6 with 139
+12:13:34 [INFO] merged partition 6 with 147
+12:13:37 [INFO] merged partition 6 with 154
+12:13:39 [INFO] merged partition 6 with 141
+12:13:42 [INFO] merged partition 6 with 204
+12:13:42 [INFO] part 6: #stages 5
+12:13:43 [INFO] merged partition 7 with 40
+12:13:45 [INFO] merged partition 7 with 19
+12:13:48 [INFO] merged partition 7 with 135
+12:13:51 [INFO] merged partition 7 with 136
+12:13:54 [INFO] merged partition 7 with 92
+12:13:58 [INFO] merged partition 7 with 86
+12:14:02 [INFO] merged partition 7 with 79
+12:14:06 [INFO] merged partition 7 with 22
+12:14:07 [INFO] part 7: #stages 10
+12:14:08 [INFO] merged partition 8 with 269
+12:14:10 [INFO] merged partition 8 with 42
+12:14:14 [INFO] merged partition 8 with 38
+12:14:18 [INFO] merged partition 8 with 58
+12:14:22 [INFO] merged partition 8 with 55
+12:14:27 [INFO] merged partition 8 with 160
+12:14:29 [INFO] part 8: #stages 9
+12:14:30 [INFO] merged partition 10 with 236
+12:14:32 [INFO] merged partition 10 with 233
+12:14:36 [INFO] merged partition 10 with 180
+12:14:39 [INFO] merged partition 10 with 157
+12:14:41 [INFO] merged partition 10 with 169
+12:14:44 [INFO] merged partition 10 with 101
+12:14:44 [INFO] part 10: #stages 8
+12:14:45 [INFO] merged partition 11 with 44
+12:14:48 [INFO] merged partition 11 with 271
+12:14:51 [INFO] merged partition 11 with 244
+12:14:56 [INFO] merged partition 11 with 49
+12:15:01 [INFO] merged partition 11 with 241
+12:15:05 [INFO] merged partition 11 with 242
+12:15:08 [INFO] merged partition 11 with 81
+12:15:09 [INFO] part 11: #stages 9
+12:15:10 [INFO] merged partition 12 with 13
+12:15:12 [INFO] merged partition 12 with 224
+12:15:16 [INFO] merged partition 12 with 37
+12:15:19 [INFO] merged partition 12 with 227
+12:15:23 [INFO] merged partition 12 with 88
+12:15:27 [INFO] merged partition 12 with 66
+12:15:30 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 12 with 96 due to nstage degradation: 11 > 10
+12:15:34 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 12 with 94 due to nstage degradation: 11 > 10
+12:15:34 [INFO] part 12: #stages 9
+12:15:36 [INFO] merged partition 14 with 122
+12:15:38 [INFO] merged partition 14 with 120
+12:15:41 [INFO] merged partition 14 with 121
+12:15:45 [INFO] merged partition 14 with 74
+12:15:47 [INFO] merged partition 14 with 144
+12:15:49 [INFO] merged partition 14 with 96
+12:15:50 [INFO] part 14: #stages 9
+12:15:51 [INFO] merged partition 15 with 153
+12:15:54 [INFO] merged partition 15 with 155
+12:15:57 [INFO] merged partition 15 with 152
+12:16:01 [INFO] merged partition 15 with 170
+12:16:05 [INFO] merged partition 15 with 168
+12:16:06 [INFO] part 15: #stages 6
+12:16:07 [INFO] merged partition 17 with 268
+12:16:10 [INFO] merged partition 17 with 265
+12:16:15 [INFO] merged partition 17 with 57
+12:16:19 [INFO] merged partition 17 with 140
+12:16:22 [INFO] merged partition 17 with 166
+12:16:24 [INFO] part 17: #stages 9
+12:16:25 [INFO] merged partition 18 with 148
+12:16:28 [INFO] merged partition 18 with 150
+12:16:31 [INFO] merged partition 18 with 143
+12:16:36 [INFO] merged partition 18 with 203
+12:16:37 [INFO] part 18: #stages 10
+12:16:38 [INFO] merged partition 20 with 61
+12:16:41 [INFO] merged partition 20 with 260
+12:16:44 [INFO] merged partition 20 with 193
+12:16:48 [INFO] merged partition 20 with 229
+12:16:52 [INFO] merged partition 20 with 190
+12:16:55 [INFO] merged partition 20 with 94
+12:16:56 [INFO] part 20: #stages 9
+12:16:57 [INFO] merged partition 21 with 105
+12:17:00 [INFO] merged partition 21 with 111
+12:17:04 [INFO] merged partition 21 with 110
+12:17:08 [INFO] merged partition 21 with 35
+12:17:12 [INFO] merged partition 21 with 36
+12:17:17 [INFO] merged partition 21 with 263
+12:17:18 [INFO] part 21: #stages 10
+12:17:19 [INFO] merged partition 23 with 24
+12:17:21 [INFO] merged partition 23 with 93
+12:17:26 [INFO] merged partition 23 with 85
+12:17:31 [INFO] merged partition 23 with 262
+12:17:37 [INFO] merged partition 23 with 59
+12:17:43 [INFO] merged partition 23 with 51
+12:17:48 [INFO] part 23: #stages 9
+12:17:49 [INFO] merged partition 25 with 149
+12:17:51 [INFO] merged partition 25 with 159
+12:17:55 [INFO] merged partition 25 with 162
+12:17:59 [INFO] merged partition 25 with 165
+12:18:02 [INFO] merged partition 25 with 267
+12:18:03 [INFO] part 25: #stages 8
+12:18:04 [INFO] merged partition 27 with 167
+12:18:07 [INFO] merged partition 27 with 161
+12:18:10 [INFO] merged partition 27 with 156
+12:18:14 [INFO] merged partition 27 with 142
+12:18:16 [INFO] merged partition 27 with 50
+12:18:17 [INFO] part 27: #stages 7
+12:18:18 [INFO] merged partition 29 with 174
+12:18:20 [INFO] merged partition 29 with 218
+12:18:23 [INFO] merged partition 29 with 221
+12:18:27 [INFO] merged partition 29 with 83
+12:18:31 [INFO] merged partition 29 with 75
+12:18:31 [INFO] part 29: #stages 10
+12:18:32 [INFO] merged partition 31 with 32
+12:18:35 [INFO] merged partition 31 with 54
+12:18:40 [INFO] merged partition 31 with 266
+12:18:44 [INFO] merged partition 31 with 247
+12:18:50 [INFO] merged partition 31 with 246
+12:18:54 [INFO] merged partition 31 with 80
+12:19:00 [INFO] part 31: #stages 10
+12:19:01 [INFO] merged partition 34 with 238
+12:19:04 [INFO] merged partition 34 with 212
+12:19:06 [INFO] merged partition 34 with 237
+12:19:07 [INFO] merged partition 34 with 146
+12:19:08 [INFO] part 34: #stages 6
+12:19:09 [INFO] merged partition 41 with 164
+12:19:12 [INFO] merged partition 41 with 252
+12:19:15 [INFO] merged partition 41 with 255
+12:19:17 [INFO] merged partition 41 with 158
+12:19:18 [INFO] part 41: #stages 7
+12:19:19 [INFO] merged partition 43 with 71
+12:19:22 [INFO] merged partition 43 with 95
+12:19:26 [INFO] merged partition 43 with 46
+12:19:30 [INFO] merged partition 43 with 82
+12:19:33 [INFO] merged partition 43 with 77
+12:19:37 [INFO] part 43: #stages 8
+12:19:39 [INFO] merged partition 45 with 175
+12:19:41 [INFO] merged partition 45 with 176
+12:19:44 [INFO] merged partition 45 with 177
+12:19:47 [INFO] merged partition 45 with 65
+12:19:49 [INFO] merged partition 45 with 107
+12:19:51 [INFO] part 45: #stages 9
+12:19:52 [INFO] merged partition 47 with 199
+12:19:55 [INFO] merged partition 47 with 196
+12:19:58 [INFO] merged partition 47 with 195
+12:20:00 [INFO] merged partition 47 with 184
+12:20:00 [INFO] part 47: #stages 7
+12:20:02 [INFO] merged partition 52 with 106
+12:20:05 [INFO] merged partition 52 with 113
+12:20:09 [INFO] merged partition 52 with 108
+12:20:13 [INFO] merged partition 52 with 103
+12:20:16 [INFO] merged partition 52 with 87
+12:20:19 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 52 with 89 due to nstage degradation: 11 > 10
+12:20:19 [INFO] merged partition 52 with 78
+12:20:20 [INFO] part 52: #stages 10
+12:20:22 [INFO] merged partition 53 with 270
+12:20:25 [INFO] merged partition 53 with 62
+12:20:29 [INFO] merged partition 53 with 186
+12:20:32 [INFO] merged partition 53 with 187
+12:20:35 [INFO] part 53: #stages 8
+12:20:36 [INFO] merged partition 56 with 137
+12:20:39 [INFO] merged partition 56 with 89
+12:20:42 [INFO] merged partition 56 with 128
+12:20:47 [INFO] merged partition 56 with 127
+12:20:51 [INFO] merged partition 56 with 197
+12:20:52 [INFO] part 56: #stages 8
+12:20:54 [INFO] merged partition 60 with 253
+12:20:56 [INFO] merged partition 60 with 254
+12:20:58 [INFO] merged partition 60 with 264
+12:21:02 [INFO] merged partition 60 with 91
+12:21:02 [INFO] part 60: #stages 8
+12:21:04 [INFO] merged partition 63 with 272
+12:21:08 [INFO] merged partition 63 with 191
+12:21:10 [INFO] merged partition 63 with 151
+12:21:12 [INFO] merged partition 63 with 189
+12:21:13 [INFO] part 63: #stages 8
+12:21:15 [INFO] merged partition 69 with 70
+12:21:20 [INFO] merged partition 69 with 73
+12:21:29 [INFO] merged partition 69 with 72
+12:21:38 [INFO] merged partition 69 with 115
+12:21:45 [INFO] merged partition 69 with 112
+12:21:50 [INFO] merged partition 69 with 133
+12:21:51 [INFO] part 69: #stages 9
+12:21:53 [INFO] merged partition 84 with 98
+12:21:57 [INFO] merged partition 84 with 124
+12:22:01 [INFO] merged partition 84 with 123
+12:22:06 [INFO] merged partition 84 with 261
+12:22:11 [INFO] merged partition 84 with 134
+12:22:12 [INFO] part 84: #stages 9
+12:22:14 [INFO] merged partition 104 with 163
+12:22:16 [INFO] merged partition 104 with 226
+12:22:19 [INFO] merged partition 104 with 173
+12:22:20 [INFO] merged partition 104 with 257
+12:22:20 [INFO] part 104: #stages 8
+12:22:22 [INFO] merged partition 125 with 130
+12:22:25 [INFO] merged partition 125 with 131
+12:22:26 [INFO] merged partition 125 with 129
+12:22:27 [INFO] part 125: #stages 5
+12:22:29 [INFO] merged partition 171 with 192
+12:22:30 [INFO] merged partition 171 with 178
+12:22:31 [INFO] merged partition 171 with 179
+12:22:32 [INFO] part 171: #stages 5
+12:22:34 [INFO] merged partition 172 with 181
+12:22:36 [INFO] merged partition 172 with 182
+12:22:38 [INFO] merged partition 172 with 183
+12:22:38 [INFO] part 172: #stages 4
+12:22:40 [INFO] merged partition 188 with 234
+12:22:41 [INFO] merged partition 188 with 232
+12:22:42 [INFO] merged partition 188 with 243
+12:22:43 [INFO] part 188: #stages 5
+12:22:44 [INFO] merged partition 198 with 200
+12:22:46 [INFO] merged partition 198 with 201
+12:22:50 [INFO] merged partition 198 with 256
+12:22:50 [INFO] part 198: #stages 5
+12:22:51 [INFO] merged partition 210 with 215
+12:22:53 [INFO] merged partition 210 with 214
+12:22:55 [INFO] merged partition 210 with 216
+12:22:56 [INFO] part 210: #stages 5
+12:22:57 [INFO] merged partition 213 with 220
+12:22:59 [INFO] merged partition 213 with 219
+12:23:00 [INFO] merged partition 213 with 230
+12:23:00 [INFO] part 213: #stages 6
+12:23:02 [INFO] merged partition 217 with 223
+12:23:04 [INFO] merged partition 217 with 222
+12:23:04 [INFO] part 217: #stages 8
+12:23:04 [INFO] merged partition 239 with 240
+12:23:04 [INFO] part 239: #stages 4
+12:23:04 [INFO] after merging: 45 parts.
+
+real	12m40.324s
+user	62m45.895s
+sys	0m18.614s

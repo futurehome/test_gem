@@ -1,0 +1,54 @@
+module VX_reduce_tree #(
+    parameter IN_W  = 1,
+    parameter OUT_W = IN_W,
+    parameter N     = 1,
+    parameter string OP = "+"
+) (
+    input wire [N-1:0][IN_W-1:0] data_in,
+    output wire [OUT_W-1:0]      data_out
+);
+    if (N == 1) begin : g_passthru
+        assign data_out = OUT_W'(data_in[0]);
+    end else begin : g_reduce
+        localparam int N_A = N / 2;
+        localparam int N_B = N - N_A;
+        wire [N_A-1:0][IN_W-1:0] in_A;
+        wire [N_B-1:0][IN_W-1:0] in_B;
+        wire [OUT_W-1:0] out_A, out_B;
+        for (genvar i = 0; i < N_A; i++) begin : g_in_A
+            assign in_A[i] = data_in[i];
+        end
+        for (genvar i = 0; i < N_B; i++) begin : g_in_B
+            assign in_B[i] = data_in[N_A + i];
+        end
+        VX_reduce_tree #(
+            .IN_W  (IN_W),
+            .OUT_W (OUT_W),
+            .N     (N_A),
+            .OP    (OP)
+        ) reduce_A (
+            .data_in  (in_A),
+            .data_out (out_A)
+        );
+        VX_reduce_tree #(
+            .IN_W  (IN_W),
+            .OUT_W (OUT_W),
+            .N     (N_B),
+            .OP    (OP)
+        ) reduce_B (
+            .data_in  (in_B),
+            .data_out (out_B)
+        );
+        if (OP == "+") begin : g_plus
+            assign data_out = out_A + out_B;
+        end else if (OP == "^") begin : g_xor
+            assign data_out = out_A ^ out_B;
+        end else if (OP == "&") begin : g_and
+            assign data_out = out_A & out_B;
+        end else if (OP == "|") begin : g_or
+            assign data_out = out_A | out_B;
+        end else begin : g_error
+            ;
+        end
+    end
+endmodule

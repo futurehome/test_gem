@@ -1,0 +1,16 @@
+read_verilog -lib ramgem_bb.v
+read_verilog memory_mapped.v
+proc
+setundef -zero -undriven
+hierarchy -check -top VX_l2_top
+synth -flatten
+delete t:$print
+dfflibmap -liberty /home/eda/proj/test_gem/GEM/aigpdk/aigpdk_nomem.lib
+opt_clean -purge
+abc -liberty /home/eda/proj/test_gem/GEM/aigpdk/aigpdk_nomem.lib
+opt_clean -purge
+techmap
+abc -liberty /home/eda/proj/test_gem/GEM/aigpdk/aigpdk_nomem.lib
+opt_clean -purge
+write_verilog -noattr gatelevel.gv
+stat

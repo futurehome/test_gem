@@ -1,0 +1,412 @@
+10:45:33 [INFO] Simulator args:
+SimulatorArgs {
+    netlist_verilog: "l2_gatelevel_clean.gv",
+    top_module: Some(
+        "VX_l2_top",
+    ),
+    level_split: [],
+    parts_out: "l2_dc.gemparts",
+    max_stage_degrad: 0,
+}
+10:45:34 [WARN] (NL_SV_NETIO_UNDRIV) There are 4086 nets without driving pins.
+10:45:34 [INFO] inferred clock port clk (posedge)
+netlist has 386569 pins, 125951 aig pins, 99200 and gates
+10:45:34 [INFO] interactive partitioning stage 0-max
+10:45:34 [INFO] current: 24378 endpoints, try 82 parts
+10:45:34 [DEBUG] cut_map_interactive: [src/bin/cut_map_interactive.rs:20] invoking partitioner (#parts 82)
+*******************************************************************************
+*                            Partitioning Context                             *
+*******************************************************************************
+Partitioning Parameters:
+  Hypergraph:                         
+  Mode:                               direct_kway
+  Objective:                          soed
+  Gain Policy:                        soed
+  Input File Format:                  hMetis
+  Instance Type:                      hypergraph
+  Preset Type:                        deterministic
+  Partition Type:                     multilevel_hypergraph_partitioning
+  k:                                  82
+  epsilon:                            0.2
+  seed:                               0
+  Number of V-Cycles:                 0
+  Ignore HE Size Threshold:           1000
+  Large HE Size Threshold:            243
+-------------------------------------------------------------------------------
+Preprocessing Parameters:
+  Use Community Detection:            true
+  Disable C. D. for Mesh Graphs:      true
+
+  Community Detection Parameters:
+    Edge Weight Function:                uniform
+    Maximum Louvain-Pass Iterations:     5
+    Minimum Vertex Move Fraction:        0.01
+    Vertex Degree Sampling Threshold:    200000
+    Number of subrounds (deterministic): 16
+-------------------------------------------------------------------------------
+Coarsening Parameters:
+  Algorithm:                          deterministic_multilevel_coarsener
+  Use Adaptive Edge Size:             true
+  Max Allowed Weight Multiplier:      1
+  Maximum Allowed Hypernode Weight:   11
+  Contraction Limit Multiplier:       160
+  Deep ML Contraction Limit Multi.:   4294967295
+  Contraction Limit:                  13120
+  Minimum Shrink Factor:              1.01
+  Maximum Shrink Factor:              2.5
+  Vertex Degree Sampling Threshold:   200000
+  Number of subrounds (deterministic):3
+
+  Rating Parameters:
+    Rating Function:                  heavy_edge
+    Heavy Node Penalty:               no_penalty
+    Acceptance Policy:                best_prefer_unmatched
+-------------------------------------------------------------------------------
+Initial Partitioning Parameters:
+  Initial Partitioning Mode:          recursive_bipartitioning
+  Number of Runs:                     20
+  Use Adaptive IP Runs:               false
+  Perform Refinement On Best:         false
+  Fm Refinement Rounds:               3
+  Remove Degree-Zero HNs Before IP:   true
+  Maximum Iterations of LP IP:        20
+  Initial Block Size of LP IP:        5
+
+Initial Partitioning Refinement Parameters:
+  Rebalancing Algorithm:              do_nothing
+  Refine Until No Improvement:        false
+  Relative Improvement Threshold:     0
+  Maximum Batch Size:                 1000
+  Min Border Vertices Per Thread:     0
+
+  Label Propagation Parameters:
+    Algorithm:                        deterministic
+    Maximum Iterations:               5
+    Unconstrained:                    false
+    Rebalancing:                      true
+    HE Size Activation Threshold:     100
+    Relative Improvement Threshold:   -1
+
+  FM Parameters: 
+    Algorithm:                        fm_do_nothing
+
+  Flow Parameters: 
+    Algorithm:                        do_nothing
+
+-------------------------------------------------------------------------------
+Refinement Parameters:
+  Rebalancing Algorithm:              advanced_rebalancer
+  Refine Until No Improvement:        false
+  Relative Improvement Threshold:     0
+  Maximum Batch Size:                 1000
+  Min Border Vertices Per Thread:     0
+
+  Label Propagation Parameters:
+    Algorithm:                        deterministic
+    Maximum Iterations:               5
+    Unconstrained:                    false
+    Rebalancing:                      true
+    HE Size Activation Threshold:     100
+    Relative Improvement Threshold:   -1
+
+  FM Parameters: 
+    Algorithm:                        fm_do_nothing
+
+  Flow Parameters: 
+    Algorithm:                        do_nothing
+-------------------------------------------------------------------------------
+Shared Memory Parameters:             
+  Number of Threads:                  20
+  Use Localized Random Shuffle:       false
+  Random Shuffle Block Size:          2
+------------------------------------------------------------------------------- 
+
+******************************************************************************** 
+*                                    Input                                     * 
+******************************************************************************** 
+Hypergraph Information 
+Name :  
+# HNs : 24378 # HEs : 21715 # pins: 339735 # graph edges: 6059 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 0           
+| Q1 = 2            | Q1 = 1            | Q1 = 3            | Q1 = 2           
+| med= 3            | med= 1            | med= 8            | med= 4           
+| Q3 = 3            | Q3 = 1            | Q3 = 10           | Q3 = 4           
+| max= 1000         | max= 845          | max= 938          | max= 338         
+| avg= 15.6452      | avg= 2.56915      | avg= 13.9361      | avg= 5.68816     
+| sd = 80.6845      | sd = 9.11208      | sd = 40.3316      | sd = 8.4461      
+
+******************************************************************************** 
+*                              Preprocessing...                                * 
+******************************************************************************** 
+# Communities : 107 
+# HNs Per Community # Internal Pins     Internal Degree Sum 
+| min= 1            | min= 0            | min= 0           
+| Q1 = 1            | Q1 = 0            | Q1 = 0           
+| med= 1            | med= 0            | med= 0           
+| Q3 = 149          | Q3 = 1310         | Q3 = 1310        
+| max= 4823         | max= 90457        | max= 90457       
+| avg= 227.832      | avg= 3175.09      | avg= 3175.09     
+| sd = 715.366      | sd = 11475.7      | sd = 11475.7     
+Performed single-node/large HE removal and degree-zero HN contractions: 
+[1m[31m  # removed 0 single-pin hyperedges during hypergraph file parsing [0m 
+[1m[31m  # removed 0 large hyperedges with |e| > 50000 [0m 
+[1m[31m  # contracted 61 hypernodes with d(v) = 0 and w(v) = 1 [0m 
+-------------------------------------------------------------------------------- 
+******************************************************************************** 
+*                                Coarsening...                                 * 
+******************************************************************************** 
+Hypergraph Information 
+Name : Coarsened Hypergraph 
+# HNs : 14450 # HEs : 14941 # pins: 222424 # graph edges: 4839 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 1            | min= 1           
+| Q1 = 2            | Q1 = 1            | Q1 = 3            | Q1 = 8           
+| med= 3            | med= 2            | med= 10           | med= 8           
+| Q3 = 3            | Q3 = 2            | Q3 = 14           | Q3 = 10          
+| max= 1000         | max= 845          | max= 924          | max= 338         
+| avg= 14.8868      | avg= 3.56589      | avg= 15.3927      | avg= 9.59612     
+| sd = 66.9449      | sd = 10.8767      | sd = 47.5672      | sd = 10.0145     
+
+******************************************************************************** 
+*                           Initial Partitioning...                            * 
+******************************************************************************** 
+Initial Partitioning Results: 
+soed       = 43693 
+imbalance = 0.199173 
+Part sizes and weights: 
+Avg Block Weight = 1691
+Min Block Weight = 767 <= 2030 (Block 30)
+Max Block Weight = 2029 <= 2030 (Block 72)
+ 
+Initial Partitioning Algorithm Summary: 
+Number of Initial Partitioning Calls = 81 
+Average Number of Thread per IP Call = 18.3951 
+ 
+[1mAlgorithm                      Avg. Quality    Total Time (s)  Total Best Total Best (%)[0m
+greedy_round_robin_fm          1166.88         5.13403         11         13.5802         
+greedy_global_fm               1253.25         5.3704          8          9.87654         
+greedy_sequential_fm           1234.17         5.27056         2          2.46914         
+random                         1441.77         0.65023         16         19.7531         
+bfs                            1535.78         1.34954         2          2.46914         
+label_propagation              1493            17.7489         13         16.0494         
+greedy_round_robin_max_net     1371.55         4.35285         13         16.0494         
+greedy_global_max_net          1191.53         3.94626         7          8.64198         
+greedy_sequential_max_net      1182.52         4.13036         9          11.1111         
+
+******************************************************************************** 
+*                               Local Search...                                * 
+******************************************************************************** 
+Local Search Results: 
+soed       = 41424 
+imbalance = 0.199764 
+Part sizes and weights: 
+Avg Block Weight = 1691
+Min Block Weight = 638 <= 2030 (Block 30)
+Max Block Weight = 2030 <= 2030 (Block 16)
+ 
+Hypergraph Information 
+Name : Uncoarsened Hypergraph 
+# HNs : 24378 # HEs : 21715 # pins: 339735 # graph edges: 6059 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 0           
+| Q1 = 2            | Q1 = 1            | Q1 = 3            | Q1 = 2           
+| med= 3            | med= 1            | med= 8            | med= 4           
+| Q3 = 3            | Q3 = 1            | Q3 = 10           | Q3 = 4           
+| max= 1000         | max= 845          | max= 938          | max= 338         
+| avg= 15.6452      | avg= 2.56915      | avg= 13.9361      | avg= 5.68816     
+| sd = 80.6845      | sd = 9.11208      | sd = 40.3316      | sd = 8.4461      
+-------------------------------------------------------------------------------- 
+10:45:41 [INFO] interactive partition completed: 82 in total. merging started.
+10:45:42 [INFO] merged partition 0 with 30
+10:45:42 [INFO] merged partition 0 with 31
+10:45:43 [INFO] merged partition 0 with 80
+10:45:44 [INFO] merged partition 0 with 46
+10:45:46 [INFO] merged partition 0 with 10
+10:45:48 [INFO] merged partition 0 with 66
+10:45:50 [INFO] merged partition 0 with 28
+10:45:52 [INFO] merged partition 0 with 35
+10:45:53 [INFO] merged partition 0 with 36
+10:45:54 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 2 due to nstage degradation: 5 > 4
+10:45:54 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 71 due to nstage degradation: 5 > 4
+10:45:54 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 34 due to nstage degradation: 5 > 4
+10:45:54 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 38 due to nstage degradation: 5 > 4
+10:45:55 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 64 due to nstage degradation: 5 > 4
+10:45:55 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 55 due to nstage degradation: 5 > 4
+10:45:55 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 76 due to nstage degradation: 5 > 4
+10:45:55 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 33 due to nstage degradation: 5 > 4
+10:45:55 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 39 due to nstage degradation: 5 > 4
+10:45:55 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 62 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 50 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 5 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 59 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 74 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 75 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 17 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 54 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 67 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 8 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 47 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 7 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 68 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 53 due to nstage degradation: 5 > 4
+10:45:57 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 0 with 15 due to nstage degradation: 5 > 4
+10:45:57 [INFO] part 0: #stages 4
+10:45:58 [INFO] merged partition 1 with 2
+10:45:58 [INFO] merged partition 1 with 71
+10:46:00 [INFO] merged partition 1 with 34
+10:46:02 [INFO] merged partition 1 with 38
+10:46:04 [INFO] merged partition 1 with 20
+10:46:05 [INFO] merged partition 1 with 19
+10:46:06 [INFO] merged partition 1 with 64
+10:46:07 [INFO] part 1: #stages 4
+10:46:07 [INFO] merged partition 3 with 55
+10:46:08 [INFO] merged partition 3 with 76
+10:46:09 [INFO] merged partition 3 with 62
+10:46:11 [INFO] merged partition 3 with 39
+10:46:14 [INFO] merged partition 3 with 33
+10:46:16 [INFO] merged partition 3 with 50
+10:46:18 [INFO] merged partition 3 with 75
+10:46:18 [INFO] part 3: #stages 4
+10:46:19 [INFO] merged partition 4 with 59
+10:46:20 [INFO] merged partition 4 with 54
+10:46:22 [INFO] merged partition 4 with 74
+10:46:25 [INFO] merged partition 4 with 67
+10:46:28 [INFO] merged partition 4 with 8
+10:46:29 [INFO] merged partition 4 with 42
+10:46:31 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 47 due to nstage degradation: 5 > 4
+10:46:31 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 7 due to nstage degradation: 5 > 4
+10:46:31 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 53 due to nstage degradation: 5 > 4
+10:46:31 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 68 due to nstage degradation: 5 > 4
+10:46:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 79 due to nstage degradation: 5 > 4
+10:46:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 58 due to nstage degradation: 5 > 4
+10:46:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 60 due to nstage degradation: 5 > 4
+10:46:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 77 due to nstage degradation: 5 > 4
+10:46:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 5 due to nstage degradation: 5 > 4
+10:46:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 45 due to nstage degradation: 5 > 4
+10:46:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 70 due to nstage degradation: 5 > 4
+10:46:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 44 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 73 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 17 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 41 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 43 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 52 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 51 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 6 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 48 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 9 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 61 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 78 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 69 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 81 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 15 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 49 due to nstage degradation: 5 > 4
+10:46:37 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 4 with 14 due to nstage degradation: 5 > 4
+10:46:37 [INFO] part 4: #stages 4
+10:46:37 [INFO] merged partition 5 with 12
+10:46:38 [INFO] merged partition 5 with 17
+10:46:39 [INFO] merged partition 5 with 15
+10:46:40 [INFO] merged partition 5 with 26
+10:46:42 [INFO] merged partition 5 with 14
+10:46:43 [INFO] merged partition 5 with 13
+10:46:45 [INFO] merged partition 5 with 11
+10:46:45 [INFO] part 5: #stages 4
+10:46:45 [INFO] merged partition 6 with 47
+10:46:46 [INFO] merged partition 6 with 7
+10:46:48 [INFO] merged partition 6 with 68
+10:46:51 [INFO] merged partition 6 with 53
+10:46:54 [INFO] merged partition 6 with 58
+10:46:56 [INFO] merged partition 6 with 60
+10:46:58 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 79 due to nstage degradation: 5 > 4
+10:46:58 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 77 due to nstage degradation: 5 > 4
+10:46:58 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 44 due to nstage degradation: 5 > 4
+10:46:58 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 45 due to nstage degradation: 5 > 4
+10:47:00 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 70 due to nstage degradation: 5 > 4
+10:47:00 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 41 due to nstage degradation: 5 > 4
+10:47:00 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 51 due to nstage degradation: 5 > 4
+10:47:00 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 43 due to nstage degradation: 5 > 4
+10:47:00 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 52 due to nstage degradation: 5 > 4
+10:47:00 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 9 due to nstage degradation: 5 > 4
+10:47:00 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 48 due to nstage degradation: 5 > 4
+10:47:00 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 73 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 78 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 69 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 61 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 81 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 49 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 56 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 63 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 57 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 65 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 72 due to nstage degradation: 5 > 4
+10:47:04 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 6 with 32 due to nstage degradation: 5 > 4
+10:47:04 [INFO] part 6: #stages 4
+10:47:04 [INFO] merged partition 9 with 79
+10:47:05 [INFO] merged partition 9 with 77
+10:47:07 [INFO] merged partition 9 with 45
+10:47:10 [INFO] merged partition 9 with 44
+10:47:12 [INFO] merged partition 9 with 41
+10:47:15 [INFO] merged partition 9 with 43
+10:47:18 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 9 with 27 due to nstage degradation: 6 > 4
+10:47:18 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 9 with 23 due to nstage degradation: 6 > 4
+10:47:18 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 9 with 24 due to nstage degradation: 6 > 4
+10:47:18 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 9 with 25 due to nstage degradation: 6 > 4
+10:47:18 [INFO] part 9: #stages 4
+10:47:19 [INFO] merged partition 16 with 73
+10:47:20 [INFO] merged partition 16 with 70
+10:47:22 [INFO] merged partition 16 with 52
+10:47:25 [INFO] merged partition 16 with 51
+10:47:27 [INFO] merged partition 16 with 48
+10:47:29 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 69 due to nstage degradation: 5 > 4
+10:47:29 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 78 due to nstage degradation: 5 > 4
+10:47:29 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 61 due to nstage degradation: 5 > 4
+10:47:29 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 81 due to nstage degradation: 5 > 4
+10:47:32 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 49 due to nstage degradation: 5 > 4
+10:47:32 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 56 due to nstage degradation: 5 > 4
+10:47:32 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 65 due to nstage degradation: 5 > 4
+10:47:32 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 63 due to nstage degradation: 5 > 4
+10:47:32 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 72 due to nstage degradation: 5 > 4
+10:47:32 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 57 due to nstage degradation: 5 > 4
+10:47:32 [INFO] merged partition 16 with 32
+10:47:33 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 40 due to nstage degradation: 6 > 4
+10:47:35 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 16 with 23 due to nstage degradation: 6 > 4
+10:47:35 [INFO] part 16: #stages 4
+10:47:35 [INFO] merged partition 18 with 78
+10:47:36 [INFO] merged partition 18 with 69
+10:47:38 [INFO] merged partition 18 with 61
+10:47:41 [INFO] merged partition 18 with 81
+10:47:43 [INFO] merged partition 18 with 49
+10:47:45 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 18 with 63 due to nstage degradation: 5 > 4
+10:47:45 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 18 with 65 due to nstage degradation: 5 > 4
+10:47:45 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 18 with 56 due to nstage degradation: 5 > 4
+10:47:47 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 18 with 27 due to nstage degradation: 6 > 4
+10:47:47 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 18 with 23 due to nstage degradation: 5 > 4
+10:47:47 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 18 with 24 due to nstage degradation: 5 > 4
+10:47:47 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 18 with 25 due to nstage degradation: 6 > 4
+10:47:47 [INFO] part 18: #stages 4
+10:47:47 [INFO] merged partition 21 with 23
+10:47:48 [INFO] merged partition 21 with 24
+10:47:49 [INFO] merged partition 21 with 22
+10:47:50 [INFO] merged partition 21 with 25
+10:47:52 [INFO] merged partition 21 with 29
+10:47:54 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 21 with 27 due to nstage degradation: 5 > 4
+10:47:54 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 21 with 56 due to nstage degradation: 5 > 4
+10:47:54 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 21 with 63 due to nstage degradation: 5 > 4
+10:47:54 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 21 with 65 due to nstage degradation: 5 > 4
+10:47:56 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 21 with 37 due to nstage degradation: 5 > 4
+10:47:56 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 21 with 72 due to nstage degradation: 5 > 4
+10:47:56 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 21 with 57 due to nstage degradation: 5 > 4
+10:47:56 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 21 with 40 due to nstage degradation: 5 > 4
+10:47:56 [INFO] part 21: #stages 4
+10:47:57 [INFO] merged partition 27 with 37
+10:47:58 [INFO] merged partition 27 with 56
+10:48:00 [INFO] merged partition 27 with 63
+10:48:02 [INFO] merged partition 27 with 65
+10:48:05 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 27 with 72 due to nstage degradation: 5 > 4
+10:48:05 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 27 with 57 due to nstage degradation: 5 > 4
+10:48:05 [DEBUG] gem::pe: [src/pe.rs:677] skipped merging 27 with 40 due to nstage degradation: 5 > 4
+10:48:05 [INFO] part 27: #stages 4
+10:48:05 [INFO] merged partition 40 with 72
+10:48:06 [INFO] merged partition 40 with 57
+10:48:06 [INFO] part 40: #stages 3
+10:48:06 [INFO] after merging: 12 parts.

@@ -1,0 +1,32 @@
+ 
+****************************************
+Report : area
+Design : Vortex
+Version: X-2025.06-SP3
+Date   : Wed Nov 18 19:37:23 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'Vortex' contains 12 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    aigpdk (File: /home/eda/proj/test_gem/dc/aigpdk.db)
+
+Number of ports:                       366552
+Number of nets:                        945352
+Number of cells:                       673432
+Number of combinational cells:         595781
+Number of sequential cells:             73242
+Number of macros/black boxes:             264
+Number of buf/inv:                      64281
+Number of references:                     238
+
+Combinational area:           17008000.000000
+Buf/Inv area:                        0.000000
+Noncombinational area:         7324200.000000
+Macro/Black Box area:          2640000.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:              26972200.000000
+Total area:                 undefined
+1

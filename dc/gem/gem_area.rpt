@@ -1,0 +1,32 @@
+ 
+****************************************
+Report : area
+Design : VX_gem_top
+Version: X-2025.06-SP3
+Date   : Thu Nov 19 12:19:59 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'VX_gem_top' contains 18 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    aigpdk (File: /home/eda/proj/test_gem/dc/aigpdk.db)
+
+Number of ports:                       385434
+Number of nets:                       1094095
+Number of cells:                       779859
+Number of combinational cells:         682521
+Number of sequential cells:             92878
+Number of macros/black boxes:             280
+Number of buf/inv:                      69015
+Number of references:                       2
+
+Combinational area:           19632192.000000
+Buf/Inv area:                        0.000000
+Noncombinational area:         9287800.000000
+Macro/Black Box area:          2800000.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:              31719992.000000
+Total area:                 undefined
+1

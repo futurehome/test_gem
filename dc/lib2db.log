@@ -1,0 +1,187 @@
+
+                             Library Compiler (TM)
+                                 DesignWare (R)
+
+                  Version X-2025.06 for linux64 - May 23, 2025
+  This release has significant feature enhancements. Please review the Release
+                       Notes associated with this release.
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+ 
+Initializing...
+# GEM's AIG standard-cell library -> DC db
+read_lib /home/eda/proj/test_gem/GEM/aigpdk/aigpdk.lib
+Reading '/home/eda/proj/test_gem/GEM/aigpdk/aigpdk.lib' ...
+Warning: Line 3, The 'default_fanout_load' attribute is not specified. Using 1.00. (LBDB-172)
+Warning: Line 3, The 'default_inout_pin_cap' attribute is not specified. Using 1.00. (LBDB-172)
+Warning: Line 3, The 'default_input_pin_cap' attribute is not specified. Using 1.00. (LBDB-172)
+Warning: Line 3, The 'default_output_pin_cap' attribute is not specified. Using 0.00. (LBDB-172)
+Warning: Line 3, The 'default_cell_leakage_power' attribute is not specified. Using 0.00. (LBDB-172)
+Warning: Line 3, The 'default_leakage_power_density' attribute is not specified. Using 0.00. (LBDB-172)
+Warning: Line 56, Cell 'AND2_00_0', pin 'A', The port 'A' does not have the attribute 'rise_capacitance_range' specified. The value (0.012908, 0.012908) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 56, Cell 'AND2_00_0', pin 'A', The port 'A' does not have the attribute 'fall_capacitance_range' specified. The value (0.012884, 0.012884) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 62, Cell 'AND2_00_0', pin 'B', The port 'B' does not have the attribute 'rise_capacitance_range' specified. The value (0.012530, 0.012530) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 62, Cell 'AND2_00_0', pin 'B', The port 'B' does not have the attribute 'fall_capacitance_range' specified. The value (0.012259, 0.012259) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 68, Cell 'AND2_00_0', pin 'Y', The port 'Y' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 68, Cell 'AND2_00_0', pin 'Y', The port 'Y' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 112, Cell 'AND2_01_0', pin 'A', The port 'A' does not have the attribute 'rise_capacitance_range' specified. The value (0.012908, 0.012908) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 112, Cell 'AND2_01_0', pin 'A', The port 'A' does not have the attribute 'fall_capacitance_range' specified. The value (0.012884, 0.012884) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 118, Cell 'AND2_01_0', pin 'B', The port 'B' does not have the attribute 'rise_capacitance_range' specified. The value (0.012530, 0.012530) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 118, Cell 'AND2_01_0', pin 'B', The port 'B' does not have the attribute 'fall_capacitance_range' specified. The value (0.012259, 0.012259) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 124, Cell 'AND2_01_0', pin 'Y', The port 'Y' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 124, Cell 'AND2_01_0', pin 'Y', The port 'Y' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 146, Cell 'AND2_01_0', pin 'Y', the user specified timing sense 'positive_unate' is different 
+	from the function calculated timing_sense 'negative_unate'. (LBDB-318)
+Warning: Line 168, Cell 'AND2_10_0', pin 'A', The port 'A' does not have the attribute 'rise_capacitance_range' specified. The value (0.012908, 0.012908) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 168, Cell 'AND2_10_0', pin 'A', The port 'A' does not have the attribute 'fall_capacitance_range' specified. The value (0.012884, 0.012884) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 174, Cell 'AND2_10_0', pin 'B', The port 'B' does not have the attribute 'rise_capacitance_range' specified. The value (0.012530, 0.012530) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 174, Cell 'AND2_10_0', pin 'B', The port 'B' does not have the attribute 'fall_capacitance_range' specified. The value (0.012259, 0.012259) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 180, Cell 'AND2_10_0', pin 'Y', The port 'Y' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 180, Cell 'AND2_10_0', pin 'Y', The port 'Y' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 186, Cell 'AND2_10_0', pin 'Y', the user specified timing sense 'positive_unate' is different 
+	from the function calculated timing_sense 'negative_unate'. (LBDB-318)
+Warning: Line 224, Cell 'AND2_11_0', pin 'A', The port 'A' does not have the attribute 'rise_capacitance_range' specified. The value (0.012908, 0.012908) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 224, Cell 'AND2_11_0', pin 'A', The port 'A' does not have the attribute 'fall_capacitance_range' specified. The value (0.012884, 0.012884) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 230, Cell 'AND2_11_0', pin 'B', The port 'B' does not have the attribute 'rise_capacitance_range' specified. The value (0.012530, 0.012530) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 230, Cell 'AND2_11_0', pin 'B', The port 'B' does not have the attribute 'fall_capacitance_range' specified. The value (0.012259, 0.012259) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 236, Cell 'AND2_11_0', pin 'Y', The port 'Y' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 236, Cell 'AND2_11_0', pin 'Y', The port 'Y' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 242, Cell 'AND2_11_0', pin 'Y', the user specified timing sense 'positive_unate' is different 
+	from the function calculated timing_sense 'negative_unate'. (LBDB-318)
+Warning: Line 258, Cell 'AND2_11_0', pin 'Y', the user specified timing sense 'positive_unate' is different 
+	from the function calculated timing_sense 'negative_unate'. (LBDB-318)
+Warning: Line 280, Cell 'AND2_11_1', pin 'A', The port 'A' does not have the attribute 'rise_capacitance_range' specified. The value (0.012908, 0.012908) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 280, Cell 'AND2_11_1', pin 'A', The port 'A' does not have the attribute 'fall_capacitance_range' specified. The value (0.012884, 0.012884) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 286, Cell 'AND2_11_1', pin 'B', The port 'B' does not have the attribute 'rise_capacitance_range' specified. The value (0.012530, 0.012530) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 286, Cell 'AND2_11_1', pin 'B', The port 'B' does not have the attribute 'fall_capacitance_range' specified. The value (0.012259, 0.012259) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 292, Cell 'AND2_11_1', pin 'Y', The port 'Y' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 292, Cell 'AND2_11_1', pin 'Y', The port 'Y' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 337, Cell 'INV', pin 'A', The port 'A' does not have the attribute 'rise_capacitance_range' specified. The value (0.009322, 0.009322) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 337, Cell 'INV', pin 'A', The port 'A' does not have the attribute 'fall_capacitance_range' specified. The value (0.009325, 0.009325) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 343, Cell 'INV', pin 'Y', The port 'Y' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 343, Cell 'INV', pin 'Y', The port 'Y' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 372, Cell 'BUF', pin 'A', The port 'A' does not have the attribute 'rise_capacitance_range' specified. The value (0.009322, 0.009322) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 372, Cell 'BUF', pin 'A', The port 'A' does not have the attribute 'fall_capacitance_range' specified. The value (0.009325, 0.009325) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 378, Cell 'BUF', pin 'Y', The port 'Y' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 378, Cell 'BUF', pin 'Y', The port 'Y' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 413, Cell 'DFF', pin 'CLK', The port 'CLK' does not have the attribute 'rise_capacitance_range' specified. The value (0.027924, 0.027924) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 413, Cell 'DFF', pin 'CLK', The port 'CLK' does not have the attribute 'fall_capacitance_range' specified. The value (0.027463, 0.027463) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 422, Cell 'DFF', pin 'D', The port 'D' does not have the attribute 'rise_capacitance_range' specified. The value (0.008829, 0.008829) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 422, Cell 'DFF', pin 'D', The port 'D' does not have the attribute 'fall_capacitance_range' specified. The value (0.008810, 0.008810) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 448, Cell 'DFF', pin 'Q', The port 'Q' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 448, Cell 'DFF', pin 'Q', The port 'Q' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 487, Cell 'DFFSR', pin 'CLK', The port 'CLK' does not have the attribute 'rise_capacitance_range' specified. The value (0.009323, 0.009323) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 487, Cell 'DFFSR', pin 'CLK', The port 'CLK' does not have the attribute 'fall_capacitance_range' specified. The value (0.009375, 0.009375) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 494, Cell 'DFFSR', pin 'D', The port 'D' does not have the attribute 'rise_capacitance_range' specified. The value (0.009409, 0.009409) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 494, Cell 'DFFSR', pin 'D', The port 'D' does not have the attribute 'fall_capacitance_range' specified. The value (0.009330, 0.009330) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 524, Cell 'DFFSR', pin 'Q', The port 'Q' does not have the attribute 'rise_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 524, Cell 'DFFSR', pin 'Q', The port 'Q' does not have the attribute 'fall_capacitance_range' specified. The value (0.000000, 0.000000) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 576, Cell 'DFFSR', pin 'R', The port 'R' does not have the attribute 'rise_capacitance_range' specified. The value (0.025505, 0.025505) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 576, Cell 'DFFSR', pin 'R', The port 'R' does not have the attribute 'fall_capacitance_range' specified. The value (0.022034, 0.022034) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 608, Cell 'DFFSR', pin 'S', The port 'S' does not have the attribute 'rise_capacitance_range' specified. The value (0.014153, 0.014153) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 608, Cell 'DFFSR', pin 'S', The port 'S' does not have the attribute 'fall_capacitance_range' specified. The value (0.023061, 0.023061) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 654, Cell '$__RAMGEM_SYNC_', pin 'PORT_R_CLK', The port 'PORT_R_CLK' does not have the attribute 'rise_capacitance_range' specified. The value (0.027924, 0.027924) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 654, Cell '$__RAMGEM_SYNC_', pin 'PORT_R_CLK', The port 'PORT_R_CLK' does not have the attribute 'fall_capacitance_range' specified. The value (0.027463, 0.027463) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 664, Cell '$__RAMGEM_SYNC_', pin 'PORT_W_CLK', The port 'PORT_W_CLK' does not have the attribute 'rise_capacitance_range' specified. The value (0.027924, 0.027924) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 664, Cell '$__RAMGEM_SYNC_', pin 'PORT_W_CLK', The port 'PORT_W_CLK' does not have the attribute 'fall_capacitance_range' specified. The value (0.027463, 0.027463) will be assigned to the attribute. (LBDB-1054)
+Warning: Line 591, Cell 'DFFSR', pin 'R', There is a sequential timing arc with the
+	S non-clock pin for a related_pin attribute. (LBDB-30)
+Warning: Line 622, Cell 'DFFSR', pin 'S', There is a sequential timing arc with the
+	R non-clock pin for a related_pin attribute. (LBDB-30)
+Information: Line 641, Cell '$__RAMGEM_SYNC_', The cell '$__RAMGEM_SYNC_' contains memory/memory_read/memory_write groups which are deprecated, use the is_memory_cell attribute instead. (LIBG-280)
+Information: Line 822, Cell 'CKLNQD', Complex function sequential cell will skip
+ sequential cell timing consistency check. (LIBG-275)
+Information: Line 822, Cell 'CKLNQD', Derived ICG type for cell 'CKLNQD' is 'latch_posedge'. (LIBG-265)
+Warning: Line 822, Cell 'CKLNQD', Cell(CKLNQD): The function cannot be recognized 
+	during functional optimization by Design Compiler. (LIBG-205)
+Technology library 'aigpdk' read successfully
+1
+write_lib aigpdk -format db -output /home/eda/proj/test_gem/dc/aigpdk.db
+Wrote the 'aigpdk' library to '/home/eda/proj/test_gem/dc/aigpdk.db' successfully
+1
+puts "LIB2DB_DONE"
+LIB2DB_DONE
+exit
+Maximum memory usage for this session: 101.72 MB
+CPU usage for this session:      2 seconds (  0.00 hours)
+Elapsed time for this session:      5 seconds (  0.00 hours)
+Thank you for using Library Compiler.
+
+Thank you...
+
+Segmentation fault encountered. (Bad read from 0x0)
+
+Stack trace for crashing thread
+-------------------------------
+SNPSee_72fe6ee5e6adf88ac107a01d196ffb8ed40842348ffb0f8b+36
+SNPSee_9ea8dbbd5e74784445edf9ed12a0bc4777b489dcaefdb88f6aa47f4097fccf5e+124
+SNPSee_9ea8dbbd5e74784484d3cce2fced02c05a3783bc3b9f8fad49ba3bacacc1ac73ecf347a38534d06f+2069
+SNPSee_11b97cddff68b62dc89843a99710a483+992
+funlockfile+80
+Ox78998cd6073f3570+89
+lc_free_job+226
+TfTgFwRySR3pDlV+150
+scl_lc_free_job+102
+SNPSee_aac57d44e163568190759c9cfe8563709bace0af59e1ec70ddb230f1c8aad2df+815
+__run_exit_handlers+316
+exit+32
+SNPSee_6da50091ca4c4160dc3b9f60fa6f0485+11
+SNPSee_7cb104764254d1c5c36480c0a0761cb375e65ec153922673a6344abbb696b236f44cbcc8f5d52a3cc8ce82c545f74446ad712af9f63082b2a385dbfb8cfb7fee+219
+SNPSee_18ae1188a5a6482452f3b67abbc891010269f13ce0e30d67+3469
+SNPSee_57415c5b07ec5e8b8118f96e6212a2c42c69fd3f49376c0d+134
+SNPSee_1ac40924fdff8310f5184d6eb67c5798036a89169a27d790+71
+SNPSee_a00aeeb47fd325df3eff4946e57739a1+1412
+SNPSee_5b9e0c983f97901fa4e0af164abe7efeb24c5f4c6136879c869b2b88ca4e26329cbb10d1a609855d+398
+SNPSee_59511b0144537c36c6614840eb25b067+953
+SNPSee_dfcfd18c870f576645dec230cc55940481eea9a4962927b3b2419a5f9f3803d6e6d6151e8a6657b75c63db485ae230e97b8a0dd27c2cdfedd6e7ab8b3504080f+1631
+SNPSee_18ae1188a5a6482452f3b67abbc891010269f13ce0e30d67+3469
+SNPSee_57415c5b07ec5e8b8118f96e6212a2c42c69fd3f49376c0d+134
+SNPSee_1ac40924fdff8310f5184d6eb67c5798036a89169a27d790+71
+SNPSee_eb883b8643ac3618e46fbd7d90d84cd1d9cf41f1ea1de2433ad64196cf3fcc2ce0cf4135a98ecf06+676
+SNPSee_c9aef8ff45700e7498f09e7fe7ec58c036cd580d7ddf92c3+175
+SNPSee_b3a63ca9beb66366a2beecdfa325f5f8c719d82372ce6e492c882226fc02de178a5dbe8c39c15154310ed0500f64f55b24abe2287dca37ea+208
+SNPSee_b3a63ca9beb66366a2beecdfa325f5f850e37c16b964335ba934f8a7afefeaf1+864
+SNPSee_5a24f30b88271223+3388
+__libc_start_main+229
+SNPSee_d06eed713327be76+41
+
+A detailed stack trace has been captured in /home/eda/proj/test_gem/dc/Synopsys_stack_trace_2076094.txt.
+
+The tool has just encountered a fatal error:
+
+If you encountered this fatal error when using the most recent
+Synopsys release, submit the above stack trace and a test case that
+reproduces the problem to the Synopsys Support Center by using
+Enter A Call at http://solvnet.synopsys.com/EnterACall.
+
+* For information about the latest software releases, go to the Synopsys
+  SolvNet Release Library at http://solvnet.synopsys.com/ReleaseLibrary.
+
+* For information about required Operating System patches, go to
+  http://www.synopsys.com/support
+
+
+Fatal: Internal system error, cannot recover.
+Error code=11
+CPU time=20
+
+Release = 'X-2025.06'  Architecture = 'linux64'  Program = 'Library Compiler'
+Exec = '/usr/eda/synopsys/lc/X-2025.06/linux64/lc/bin/lc2_shell_exec'
+
+'254687237 284170237 139788486318480 278971977 278604594 278387798 278451638 249631391 139788216698700 139788216699008 276822571 276580315 276683181 293395606 293414535 293422004 276822030 276517273 276603423 276683181 293395606 293414535 276664340 276686607 248777712 248796000 74422035 139788216608869 74407977'
+
+A snapshot of runtime data has been captured in /home/eda/proj/test_gem/dc/crte_002076094.txt
