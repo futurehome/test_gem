@@ -3,6 +3,9 @@
 把 [Vortex](https://github.com/vortexgpgpu/vortex) GPGPU（含 L2）跑进 NVIDIA GEM 的
 GPU 加速 RTL 仿真通道，并产出可复现、可对拍的 case。
 
+完整流程（RTL → 存储映射 → DC/Yosys → 分区 → 参考波形 → GPU 运行）见
+[`docs/GEM_VORTEX_FLOW.md`](docs/GEM_VORTEX_FLOW.md)。
+
 相关的 GEM 侧改动（`$GEM_EXTROM_` 原语、`--ext-table`、CPU 参考实现）在另一个仓：
 `https://gitea.jianhuaniangzi.fyi/alex/study_gem`（分支 `main`）。
 
